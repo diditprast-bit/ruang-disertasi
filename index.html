@@ -69,6 +69,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #
 .item .body{flex:1;min-width:0}
 .item .title{font-weight:600}
 .item.kaji{background:var(--kaji-bg);margin:0 -18px;padding:12px 18px}
+.item.saya{background:#FFF3CF;border:2px solid #E0A526;border-radius:12px;margin:4px -6px 10px;padding:14px 12px;box-shadow:0 2px 10px rgba(224,165,38,.18)}
+.item.saya + .item{border-top:0}
+.chip.saya{background:#E0A526;color:#1B2340}
 .item.cipta{background:var(--cipta-bg);margin:0 -18px;padding:12px 18px}
 .check{width:24px;height:24px;flex-shrink:0;margin-top:1px;accent-color:var(--navy)}
 details.bab{border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-bottom:12px;overflow:hidden}
@@ -730,10 +733,11 @@ function vAngkatan(){
     const sudah=list.some(mine);
     const draw=()=>{ const q=normNama(angQ);
       const l=list.filter(r=>!q||normNama([r.nama,r.nim,r.peminatan,r.bidang,r.judul,r.promotor,r.ko1,r.ko2].join(" ")).includes(q));
-      box.replaceChildren(l.length?h("div",{class:"list"},l.map(r=>h("div",{class:"item"},
+      const ls=[...l.filter(mine),...l.filter(r=>!mine(r))];
+      box.replaceChildren(l.length?h("div",{class:"list"},ls.map(r=>h("div",{class:"item"+(mine(r)?" saya":""),id:mine(r)?"baris-saya":null},
         h("div",{style:"width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0"},r.no||"·"),
         h("div",{class:"body"},
-          h("div",{class:"row",style:"gap:8px"},h("span",{class:"title"},r.nama),mine(r)?h("span",{class:"chip ok"},"Anda"):null),
+          h("div",{class:"row",style:"gap:8px"},h("span",{class:"title"},r.nama),mine(r)?h("span",{class:"chip saya"},"★ Data Anda"):null),
           h("div",{class:"row small",style:"gap:6px;margin-top:4px"},h("span",{class:"muted"},"NIM "+(r.nim||"—")),pem(r.peminatan),h("span",{class:"chip info"},r.bidang||"Bidang belum diisi")),
           h("div",{style:"margin-top:6px;font-style:italic"},r.judul||"Judul belum diisi"),
           h("table",{class:"mini",style:"margin-top:6px"},h("tbody",null,
