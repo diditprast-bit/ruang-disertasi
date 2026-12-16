@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang Disertasi · PS-SPD ISI Bali</title>
+<meta name="claude:search" content="Aplikasi web alat bantu disertasi doktoral seni: checklist bab dan subbab, checklist tahapan ujian, jadwal bimbingan, daftar revisi, file draf, tenggat, dan catatan riset. Pengguna masuk dengan Google; data tersimpan di Drive masing-masing. Tampilan navy dan krem dengan penanda hijau toska dan merah muda. Mirip planner atau tracker tesis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Montserrat:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#F5F1EA; --card:#FFFFFF; --ink:#1B2340; --ink2:#3C4257; --muted:#5A6075; --line:#E2DBCF; --line2:#CFC5B4;
+  --navy:#1B2340; --kaji:#7FD1C7; --kaji-bg:#E8F6F3; --cipta:#F7B5C4; --cipta-bg:#FDEEF1; --ok:#2E7D5B; --warn:#B5541A; --danger:#B3261E;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+header.top .bar{display:flex;align-items:center;gap:12px;min-height:60px}
+header.top .brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .who{display:flex;align-items:center;gap:8px;font-size:13px;color:#DDE1EE}
+header.top .who img{width:28px;height:28px;border-radius:50%}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:transparent;border:0;color:#C9CFE3;padding:9px 14px;border-radius:999px;white-space:nowrap;cursor:pointer;font-weight:500;min-height:40px}
+nav.tabs button[aria-current="page"]{background:#fff;color:var(--navy);font-weight:600}
+main{padding:20px 0 64px}
+.banner{border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.banner.demo{background:#FFF4E0;border:1px solid #F2C98A;color:#5C3A06}
+.banner.err{background:#FDECEA;border:1px solid #F3B4AE;color:#7A1C14}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h2{font-size:20px;margin-bottom:10px}
+.card h3{font-size:16px;margin-bottom:6px}
+.stat .big{font-family:"Space Grotesk",sans-serif;font-size:34px;font-weight:700}
+.stat .lbl{color:var(--muted);font-size:13px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.btn{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;min-height:42px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.sec{background:#fff;color:var(--navy);border-color:var(--line2)}
+.btn.ghost{background:transparent;color:var(--navy);border-color:transparent}
+.btn.danger{background:#fff;color:var(--danger);border-color:#F3B4AE}
+.btn.sm{min-height:34px;padding:5px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)}
+input[type=text],input[type=url],input[type=email],input[type=date],input[type=time],select,textarea{border:1px solid var(--line2);border-radius:10px;padding:9px 11px;background:#fff;min-height:42px;width:100%;font-weight:400;font-size:15px}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #8FB3FF;outline-offset:1px}
+.fgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#EDEAE3;color:var(--ink);white-space:nowrap}
+.chip.kaji{background:var(--kaji)}
+.chip.cipta{background:var(--cipta)}
+.chip.ok{background:#CDEBDC}
+.chip.warn{background:#FCE3C8}
+.chip.info{background:#DCE4F7}
+.bar-p{height:10px;background:#EDEAE3;border-radius:999px;overflow:hidden}
+.bar-p > span{display:block;height:100%;background:var(--navy);border-radius:999px;transition:width .3s}
+.list{display:flex;flex-direction:column}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .body{flex:1;min-width:0}
+.item .title{font-weight:600}
+.item.kaji{background:var(--kaji-bg);margin:0 -18px;padding:12px 18px}
+.item.cipta{background:var(--cipta-bg);margin:0 -18px;padding:12px 18px}
+.check{width:24px;height:24px;flex-shrink:0;margin-top:1px;accent-color:var(--navy)}
+details.bab{border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-bottom:12px;overflow:hidden}
+details.bab summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;gap:12px;align-items:center}
+details.bab summary::-webkit-details-marker{display:none}
+details.bab summary .t{font-weight:700;flex:1}
+details.bab .inner{padding:0 18px 12px;border-top:1px solid var(--line)}
+.sub{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sub:last-child{border-bottom:0}
+.sub select{width:auto;min-width:130px;min-height:38px;padding:6px 8px;font-size:14px}
+.sub .note{grid-column:1/-1}
+.sub .note textarea{min-height:52px;font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:24px 8px;font-size:14px}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);max-height:90vh;color:var(--ink)}
+dialog::backdrop{background:rgba(20,24,40,.45)}
+dialog form{padding:20px;display:flex;flex-direction:column;gap:12px}
+dialog h2{font-size:20px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.2);max-width:92vw}
+.login{max-width:520px;margin:48px auto;text-align:left}
+.login h1{font-size:40px;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.sync{font-size:12px;color:#C9CFE3}
+table.mini{width:100%;border-collapse:collapse;font-size:14px}
+table.mini td,table.mini th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+@media (max-width:600px){
+  header.top .who span{display:none}
+  .card{padding:14px}
+  .item.kaji,.item.cipta{margin:0 -14px;padding:12px 14px}
+  .sub{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand">Ruang Disertasi</div>
+      <span class="sync" id="sync" aria-live="polite"></span>
+      <div class="who" id="who"></div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Menu utama" hidden></nav>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<dialog id="dlg"></dialog>
+<dialog id="cdlg"></dialog>
+
+<script>
+/* =====================================================================
+   KONFIGURASI — isi setelah membuat proyek Google Cloud (lihat README)
+   Biarkan CLIENT_ID kosong untuk mencoba Mode Demo (data di browser).
+   ===================================================================== */
+const CONFIG = {
+  CLIENT_ID: "283228066252-m2150hbjtsm6u32irfmrlqr9ha7qq655.apps.googleusercontent.com",          // contoh: "1234567890-abc.apps.googleusercontent.com"
+  API_KEY: "",            // opsional, untuk tombol "Pilih dari Drive" (Google Picker)
+  APP_ID: "",             // opsional, nomor proyek Google Cloud (untuk Picker)
+  SHEET_ID: "1l-xbDqtl_ynd7pHqOLnnfOLzrBf2TqqSYla48yIXndk",           // ID Google Sheet "Data Ruang Disertasi" (daftar angkatan, seminar, peserta)
+  FORM_URL: "https://script.google.com/macros/s/AKfycbwyXJ7OrFUGqHjAU136w2ixAba4fAEgo8HXrn_oDEkuEpssP269V8oQfgCSJzMg6pvy/exec",           // URL web app Apps Script (formulir sertifikat peserta), berakhiran /exec
+  PENGELOLA_EMAIL: "diditprast@gmail.com",    // email pengelola: boleh mengubah semua baris daftar angkatan
+  SHARED_CALENDAR_ID: "50fec5d01085facd9a7443456177a844de8f910f083d1d224d7ae02047d458f0@group.calendar.google.com", // ID Google Calendar "Agenda Angkatan" milik pengelola (lihat README)
+  GROUP_EMAIL: "s3seni-isibali-2025@googlegroups.com",        // alamat Google Group angkatan, mis. "s3seni-isibali-2025@googlegroups.com" (untuk undangan agenda)
+  GROUP_URL: "https://groups.google.com/g/s3seni-isibali-2025",          // tautan untuk bergabung ke grup, mis. "https://groups.google.com/g/s3seni-isibali-2025"
+  ALLOWED_EMAILS: [],     // opsional: kosongkan agar semua akun Gmail bisa masuk
+  ANGKATAN: "S3 Seni ISI Bali Angkatan 2025",
+  PENGELOLA: "Didit Prasetyo Nugroho", // nama pengelola aplikasi, tampil di halaman masuk
+};
+const SCOPES = [
+  "openid","email","profile",
+  "https://www.googleapis.com/auth/drive.appdata",
+  "https://www.googleapis.com/auth/drive.file",
+  "https://www.googleapis.com/auth/calendar.events",
+  "https://www.googleapis.com/auth/calendar.calendarlist",
+  "https://www.googleapis.com/auth/spreadsheets",
+].join(" ");
+const DATA_FILE = "ruang-disertasi-data.json";
+const FOLDER_NAME = "Ruang Disertasi (file draf & revisi)";
+const CAL_TAG = "[Disertasi]";
+const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Jakarta";
+
+/* =========================== DATA PEDOMAN ============================ */
+const AWAL = ["Halaman Judul","Halaman Pernyataan Memeroleh Gelar","Halaman Pengesahan Pembimbing","Halaman Penetapan Tim Penguji","Halaman Pengesahan Perbaikan","Halaman Pernyataan Bebas Plagiat","Abstrak","Daftar Isi","Daftar Gambar, Tabel, Bagan, Lampiran"];
+const TEMPLATE = {
+  pengkajian: [
+    {id:"awal",t:"Bagian Awal",s:AWAL},
+    {id:"b1",t:"BAB I Pendahuluan",s:["1.1 Latar Belakang","1.2 Rumusan Masalah","1.3 Tujuan","1.4 Manfaat","1.5 Ruang Lingkup"]},
+    {id:"b2",t:"BAB II Kepustakaan, Sumber, Konsep, dan Teori",s:["2.1 Telaah Pustaka","2.2 Kajian Sumber","2.3 Kerangka Konsep","2.4 Landasan Teori"]},
+    {id:"b3",t:"BAB III Metodologi Penelitian",s:["3.1 Jenis dan Pendekatan","3.2 Lokasi","3.3 Teknik dan Instrumen Pengumpulan Data","3.4 Metode Analisis","3.5 Data dan Analisis","3.6 Rancangan Alur Penelitian"]},
+    {id:"b4",t:"BAB IV Pembahasan dan Hasil I",s:[]},
+    {id:"b5",t:"BAB V Pembahasan dan Hasil II",s:[]},
+    {id:"b6",t:"BAB VI Pembahasan dan Hasil III",s:[]},
+    {id:"b7",t:"BAB VII Penutup",s:["7.1 Simpulan","7.2 Temuan","7.3 Saran"]},
+    {id:"akhir",t:"Bagian Akhir",s:["Daftar Sumber (artefak, manuskrip, arsip, dokumen)","Daftar Pustaka","Glosarium","Daftar Informan dan Narasumber","Lampiran (pedoman wawancara, foto observasi, dll.)"]},
+  ],
+  penciptaan: [
+    {id:"awal",t:"Bagian Awal",s:AWAL},
+    {id:"b1",t:"BAB I Pendahuluan",s:["1.1 Latar Belakang","1.2 Rumusan Masalah Penciptaan","1.3 Tujuan","1.4 Manfaat","1.5 Ruang Lingkup"]},
+    {id:"b2",t:"BAB II Kepustakaan, Sumber, dan Teori",s:["2.1 Telaah Pustaka","2.2 Telaah Sumber","2.3 Landasan Teori"]},
+    {id:"b3",t:"BAB III Perumusan Konsep Penciptaan",s:["3.1 Ide dan Gagasan","3.2 Refleksi dan Aktualisasi","3.3 Analisis dan Sintesis","3.4 Konsep Penciptaan"]},
+    {id:"b4",t:"BAB IV Metode Penciptaan Karya",s:["4.1 Kerangka Cipta","4.2 Lokasi Penciptaan","4.3 Proses Cipta","4.4 Media dan Medium Ungkap","4.5 Bahasa Ungkap","4.6 Rancangan Diseminasi","4.7 Model Penciptaan Seni"]},
+    {id:"b5",t:"BAB V Artistika Karya",s:["5.1 Deskripsi Karya","5.2 Daya Tarik","5.3 Bahasa Ungkap","5.4 Stilistika Karya","5.5 Originalitas Karya","5.6 Proposisi Artistika"]},
+    {id:"b6",t:"BAB VI Estetika Penciptaan",s:["6.1 Keutuhan","6.2 Makna","6.3 Keterpaduan","6.4 Nilai","6.5 Proposisi Estetika"]},
+    {id:"b7",t:"BAB VII Penutup",s:["7.1 Simpulan","7.2 Temuan","7.3 Saran"]},
+    {id:"akhir",t:"Bagian Akhir",s:["Daftar Pustaka","Daftar Narasumber","Lampiran-Lampiran"]},
+  ],
+};
+const S="semua",K="pengkajian",C="penciptaan";
+const TAHAP = [
+  {id:"t1",t:"Seminar Publik Seni",sub:"Pasca ujian proposal · daring · 1 kali",items:[
+    ["Persetujuan Promotor & Kopromotor",S,"Sebelum pengajuan"],
+    ["Naskah sampai Bab Pembahasan",K,"Sebelum pengajuan"],
+    ["Naskah sampai Bab Artistika Karya",C,"Sebelum pengajuan"],
+    ["Menghadirkan minimal 3 pakar relevan",S,"Saat seminar"],
+    ["Mengundang minimal 25 peserta",S,"Saat seminar"],
+    ["Diselenggarakan mandiri secara daring, mengundang Promotor & Kopromotor",S,"1 kali"]]},
+  {id:"t2",t:"Ujian Hasil Kemajuan Penelitian",sub:"Seminar tertutup · luring · 4 SKS",items:[
+    ["Persetujuan Promotor & Kopromotor",S,"Sebelum pengajuan"],
+    ["Naskah (atau Rekacipta Desain) sampai Bab Pembahasan",K,"Sebelum pengajuan"],
+    ["Naskah sesuai format Hasil Kemajuan Penciptaan Seni (lampiran pedoman)",C,"Sebelum pengajuan"],
+    ["Menghadirkan 7 calon penguji",S,"Saat ujian"],
+    ["Luring; daring hanya bagi yang berdomisili di luar negeri",S,"Saat ujian"]]},
+  {id:"t3",t:"Ujian Hasil Kelayakan Penelitian",sub:"7 penguji: 1 Promotor (ketua), 2 Kopromotor, 4 Penguji Ahli",items:[
+    ["Bimbingan intensif; penelitian selesai dalam jangka waktu yang ditetapkan",S,"Setelah Kemajuan"],
+    ["Lulus Mata Kuliah Penunjang Disertasi",S,"Sebelum pengajuan"],
+    ["Sudah Seminar Publik",S,"Sebelum pengajuan"],
+    ["Sudah Ujian Hasil Kemajuan",S,"Sebelum pengajuan"],
+    ["Disertasi selesai 90%",S,"Sebelum pengajuan"],
+    ["Naskah diserahkan ke Promotor & Kopromotor, diketahui Koordinator PS-SPD",S,"Sebelum ujian"],
+    ["Naskah sudah proofreading",S,"Sebelum ujian"],
+    ["Materi sampai Hasil, Analisis, Pembahasan, Simpulan",K,"Saat ujian"],
+    ["Bagan, konsep, pola pikir eksplorasi rancangan karya, dan uji coba yang dipamerkan",C,"Saat ujian"],
+    ["Jumlah karya memenuhi ketentuan bidang (lihat Profil)",C,"Saat ujian"]]},
+  {id:"t4",t:"Perbaikan & Pendaftaran Ujian Tertutup",sub:"Setelah lulus Ujian Hasil Kelayakan",items:[
+    ["Perbaikan disetujui semua tim penilai (lembar persetujuan; Promotor tanda tangan terakhir)",S,"Setelah Kelayakan"],
+    ["Perbaikan dilampirkan pada permohonan Ujian Tertutup",S,"Saat mendaftar"],
+    ["Mendaftar Ujian Tertutup",S,"Maks. 2 bulan setelah lulus"],
+    ["Jika tidak layak: perbaikan & penilaian ulang; biaya ditanggung mahasiswa",S,"Maks. 3 bulan"]]},
+  {id:"t5",t:"Ujian Disertasi Tahap I (Tertutup)",sub:"Dipimpin Promotor · 9 penguji",items:[
+    ["Dilaksanakan dalam rentang semester yang diizinkan",S,"Semester 5–12"],
+    ["Penguji Kelayakan + 1 ahli dalam ISI Bali + 1 ahli luar ISI Bali",S,"Saat ujian"],
+    ["Pameran/pagelaran di hadapan penguji & undangan, lalu sidang komprehensif",C,"Min. 45 menit"],
+    ["Lulus → promovenda/promovendus; tidak lulus → perbaikan & ujian ulang, biaya kandidat",S,"Ulang maks. 3 bulan"]]},
+  {id:"t6",t:"Ujian Disertasi Tahap II (Terbuka)",sub:"Diketuai Rektor/Direktur/pengganti · 9 penilai · 1 kali",items:[
+    ["Jeda dari Ujian Tertutup terpenuhi",S,"Min. 2 bulan"],
+    ["Serahkan 9 naskah & 25 ringkasan ke PS-SPD",S,"Paling lambat H-7"],
+    ["Penayangan karya 3 menit dan pameran/penyajian hasil karya",C,"Saat ujian"],
+    ["Berpakaian sipil lengkap atau pakaian nusantara",S,"Saat ujian"],
+    ["Kuorum: Ketua, Promotor, 2 Kopromotor, min. 6 penguji ahli (jika tidak, dijadwal ulang)",S,"Saat ujian"],
+    ["Sidang sesuai jadwal dari PS-SPD",S,"Maks. 120 menit"],
+    ["Yudisium & penetapan predikat kelulusan",S,"Pada Ujian Terbuka"]]},
+];
+/* Contoh daftar angkatan untuk mode demo saja. Data asli ada di Google Sheet milik pengelola (lembar "Angkatan"). */
+const DEMO_ANGKATAN = [
+  ["1","Mahasiswa Contoh Satu","202500001","Pengkajian Seni","Seni Tari","Judul disertasi contoh pertama","Prof. Dr. Promotor Contoh","Dr. Ko-Promotor Satu","Dr. Ko-Promotor Dua"],
+  ["2","Mahasiswa Contoh Dua","202500002","Penciptaan Seni","Seni Media Baru","Judul disertasi contoh kedua","Prof. Dr. Promotor Contoh","Dr. Ko-Promotor Satu","Dr. Ko-Promotor Dua"],
+  ["3","Mahasiswa Contoh Tiga","202500003","","","Judul disertasi contoh ketiga","Prof. Dr. Promotor Contoh","Dr. Ko-Promotor Satu","Dr. Ko-Promotor Dua"]];
+const ANGKATAN_SUMBER = "Daftar Persetujuan Judul, Promotor, Ko-Promotor dan Penguji Proposal Disertasi S3 Seni, Gasal 2026/2027";
+const BIDANG_ILMU = ["Seni Pertunjukan","Seni Tari","Seni Teater","Seni Musik","Seni Karawitan","Seni Rupa","Seni Rupa Murni","Film","Humaniora","Tata Kelola Seni Pertunjukan","Seni Lukis","Seni Patung","Kriya","Desain Komunikasi Visual","Desain Interior","Desain Mode","Desain Produk","Fotografi","Produksi Televisi & Film","Animasi","Seni Media Baru","Manajemen Seni"];
+const KARYA_MIN = {"Seni Pertunjukan":"Durasi min. 45 menit","Seni Lukis":"Min. 7 lukisan, min. 100 × 120 cm","Seni Patung":"Min. 7 karya, diameter min. 30 cm, tinggi min. 1 m","Kriya":"Min. 7 karya","Desain Komunikasi Visual":"Min. 7 karya","Desain Interior":"1 proyek: konsep, gambar kerja, perspektif, 3D","Fotografi":"Min. 7 karya, ukuran min. A1","Produksi Televisi & Film":"Durasi min. 45 menit","Desain Mode":"Min. 7 karya","Desain Produk":"Min. 7 karya","Animasi":"Durasi min. 30 menit"};
+const JENIS = [
+  ["seminar","Seminar Publik Seni","#7FD1C7"],["kemajuan","Ujian Hasil Kemajuan","#B8C6F2"],["kelayakan","Ujian Hasil Kelayakan","#B8C6F2"],
+  ["tertutup","Ujian Tertutup","#F7B5C4"],["terbuka","Ujian Terbuka","#F7B5C4"],["tenggat","Tenggat / deadline","#F6C98E"],["kegiatan","Kegiatan angkatan","#E2DBCF"]];
+const jenisOf=k=>JENIS.find(j=>j[0]===k)||JENIS[6];
+const STATUS = [["belum","Belum mulai",0],["menulis","Sedang ditulis",.25],["draft","Draf ke pembimbing",.5],["revisi","Revisi",.75],["selesai","Disetujui",1]];
+const PEMBIMBING = ["Promotor","Kopromotor I","Kopromotor II","Promotor & Kopromotor","Penguji","Lainnya"];
+
+/* ============================== UTIL =============================== */
+function h(tag, attrs, ...kids){
+  const el=document.createElement(tag);
+  if(attrs) for(const [k,v] of Object.entries(attrs)){
+    if(v==null||v===false) continue;
+    if(k==="class") el.className=v;
+    else if(k.startsWith("on")) el.addEventListener(k.slice(2).toLowerCase(),v);
+    else if(k==="value") el.value=v;
+    else if(k==="checked") el.checked=!!v;
+    else el.setAttribute(k,v===true?"":v);
+  }
+  for(const c of kids.flat(Infinity)){ if(c==null||c===false) continue; el.append(c instanceof Node?c:document.createTextNode(String(c))); }
+  return el;
+}
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const safeUrl=u=>(typeof u==="string"&&/^https:\/\//i.test(u.trim()))?u.trim():null;
+const todayISO=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+function fmtDate(d){ if(!d) return "—"; const x=new Date(d+(d.length===10?"T00:00":"")); if(isNaN(x)) return d; return x.toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short",year:"numeric"}); }
+function daysUntil(d){ if(!d) return null; const a=new Date(todayISO()+"T00:00"), b=new Date(d+"T00:00"); return Math.round((b-a)/864e5); }
+function relDays(n){ if(n==null) return ""; if(n===0) return "hari ini"; if(n===1) return "besok"; if(n===-1) return "kemarin"; return n>0?`${n} hari lagi`:`${-n} hari lalu`; }
+function toast(msg){ const t=h("div",{class:"toast",role:"status"},msg); document.body.append(t); setTimeout(()=>t.remove(),3200); }
+function addDays(iso,n){ const d=new Date(iso+"T00:00"); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
+function askConfirm(msg,okLabel="Ya, lanjutkan"){
+  return new Promise(res=>{ const d=document.getElementById("cdlg");
+    const done=v=>{ d.close(); res(v); };
+    d.replaceChildren(h("form",{method:"dialog",onsubmit:(e)=>{e.preventDefault();done(true);}},h("p",{style:"margin:0;font-size:16px"},msg),
+      h("div",{class:"row"},h("span",{class:"spacer"}),h("button",{class:"btn sec",type:"button",onclick:()=>done(false)},"Batal"),h("button",{class:"btn",type:"submit"},okLabel))));
+    d.oncancel=()=>res(false); d.showModal(); });
+}
+function lsGet(k){ try{return localStorage.getItem(k);}catch(e){return null;} }
+function lsSet(k,v){ try{localStorage.setItem(k,v);}catch(e){} }
+
+/* ============================== STATE ============================== */
+function blankState(){
+  return {v:1, profil:{nama:"",nim:"",jalur:"",judul:"",bidang:"",promotor:"",kopromotor1:"",kopromotor2:"",semesterMulai:""},
+    sub:{}, extraSub:{}, tahap:{}, demoRoster:null, demoSeminar:[], bimbingan:[], revisi:[], file:[], tenggat:[], catatan:[], demoAgenda:[], agendaSubscribed:false, folderId:null, updated:null};
+}
+let state=blankState();
+let me=null;            // {email,name,picture}
+let demo=!CONFIG.CLIENT_ID;
+let tab="beranda";
+let calCache={items:null,err:null,loading:false};
+let agCache={items:null,err:null,at:0};
+
+/* ======================= GOOGLE AUTH & API ========================= */
+let tokenHandlers={ok:()=>{},err:()=>{}};
+let tokenClient=null, accessToken=null, tokenExp=0, pendingToken=null, consented=false;
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=src; s.async=true; s.onload=res; s.onerror=()=>rej(new Error("Gagal memuat "+src)); document.head.append(s); }); }
+async function initGoogle(){
+  await loadScript("https://accounts.google.com/gsi/client");
+  tokenClient=google.accounts.oauth2.initTokenClient({client_id:CONFIG.CLIENT_ID, scope:SCOPES, callback:(r)=>tokenHandlers.ok(r), error_callback:(e)=>tokenHandlers.err(e)});
+}
+function getToken(interactive){
+  if(accessToken && Date.now()<tokenExp-60000) return Promise.resolve(accessToken);
+  if(pendingToken) return pendingToken;
+  pendingToken=new Promise((resolve,reject)=>{
+    tokenHandlers.ok=(r)=>{ pendingToken=null; if(r.error){reject(new Error(r.error_description||r.error));return;}
+      if(!google.accounts.oauth2.hasGrantedAllScopes(r,...SCOPES.split(" ").filter(s=>s.startsWith("https")))){ reject(new Error("Izin Drive/Kalender tidak diberikan. Masuk lagi dan centang semua izin.")); return; }
+      accessToken=r.access_token; tokenExp=Date.now()+(+r.expires_in||3600)*1000; consented=true; lsSet("rd_consented","1"); resolve(accessToken); };
+    tokenHandlers.err=(e)=>{ pendingToken=null; reject(new Error(e && e.type==="popup_closed"?"Jendela login ditutup.":"Login dibatalkan atau diblokir browser.")); };
+    tokenClient.requestAccessToken({prompt:(interactive && !consented)?"consent":""});
+  });
+  return pendingToken;
+}
+async function gfetch(url, opts={}, retry=true){
+  const tok=await getToken(false);
+  const res=await fetch(url,{...opts, headers:{...(opts.headers||{}), Authorization:"Bearer "+tok}});
+  if(res.status===401 && retry){ accessToken=null; return gfetch(url,opts,false); }
+  if(!res.ok){ let m=res.status+""; try{ const j=await res.json(); m=(j.error&&j.error.message)||m; }catch(e){} throw new Error(m); }
+  if(res.status===204) return null;
+  const ct=res.headers.get("content-type")||"";
+  return ct.includes("json")?res.json():res.text();
+}
+function multipart(meta, blob){
+  const b="rd"+uid();
+  const body=new Blob([`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${blob.type||"application/octet-stream"}\r\n\r\n`, blob, `\r\n--${b}--`]);
+  return {body, headers:{"Content-Type":"multipart/related; boundary="+b}};
+}
+const Drive={
+  dataId:null,
+  async load(){
+    const q=encodeURIComponent(`name='${DATA_FILE}'`);
+    const r=await gfetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)`);
+    if(r.files && r.files.length){ this.dataId=r.files[0].id; const txt=await gfetch(`https://www.googleapis.com/drive/v3/files/${this.dataId}?alt=media`); return typeof txt==="string"?JSON.parse(txt):txt; }
+    return null;
+  },
+  async save(obj){
+    const blob=new Blob([JSON.stringify(obj)],{type:"application/json"});
+    if(this.dataId){ await gfetch(`https://www.googleapis.com/upload/drive/v3/files/${this.dataId}?uploadType=media`,{method:"PATCH",body:blob,headers:{"Content-Type":"application/json"}}); }
+    else { const m=multipart({name:DATA_FILE,parents:["appDataFolder"]},blob); const r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",...m}); this.dataId=r.id; }
+  },
+  async folder(){
+    if(state.folderId){ try{ const f=await gfetch(`https://www.googleapis.com/drive/v3/files/${state.folderId}?fields=id,trashed`); if(!f.trashed) return state.folderId; }catch(e){} }
+    const r=await gfetch("https://www.googleapis.com/drive/v3/files?fields=id",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:FOLDER_NAME,mimeType:"application/vnd.google-apps.folder"})});
+    state.folderId=r.id; queueSave(); return r.id;
+  },
+  async upload(file, name){
+    const parent=await this.folder();
+    const m=multipart({name, parents:[parent]}, file);
+    return gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink,mimeType",{method:"POST",...m});
+  },
+};
+const Shared={
+  base(){ return "https://www.googleapis.com/calendar/v3/calendars/"+encodeURIComponent(CONFIG.SHARED_CALENDAR_ID)+"/events"; },
+  async list(){
+    const min=new Date(Date.now()-2*864e5).toISOString(), max=new Date(Date.now()+365*864e5).toISOString();
+    const r=await gfetch(`${this.base()}?timeMin=${encodeURIComponent(min)}&timeMax=${encodeURIComponent(max)}&singleEvents=true&orderBy=startTime&maxResults=250`);
+    return r.items||[];
+  },
+  async save(id,ev,notify){ const q="?sendUpdates="+(notify?"all":"none");
+    return id?gfetch(this.base()+"/"+encodeURIComponent(id)+q,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(ev)})
+             :gfetch(this.base()+q,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(ev)}); },
+  async remove(id){ return gfetch(this.base()+"/"+encodeURIComponent(id)+"?sendUpdates=all",{method:"DELETE"}); },
+  async subscribe(){
+    const body={id:CONFIG.SHARED_CALENDAR_ID,selected:true,
+      defaultReminders:[{method:"popup",minutes:1440},{method:"popup",minutes:120},{method:"email",minutes:4320}],
+      notificationSettings:{notifications:[{type:"eventCreation",method:"email"},{type:"eventChange",method:"email"},{type:"eventCancellation",method:"email"}]}};
+    try{ await gfetch("https://www.googleapis.com/calendar/v3/users/me/calendarList",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}); }
+    catch(e){ await gfetch("https://www.googleapis.com/calendar/v3/users/me/calendarList/"+encodeURIComponent(CONFIG.SHARED_CALENDAR_ID),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}); }
+  },
+};
+const Cal={
+  base:"https://www.googleapis.com/calendar/v3/calendars/primary/events",
+  async create(ev){ return gfetch(this.base,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(ev)}); },
+  async update(id,ev){ return gfetch(this.base+"/"+encodeURIComponent(id),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(ev)}); },
+  async remove(id){ try{ await gfetch(this.base+"/"+encodeURIComponent(id),{method:"DELETE"}); }catch(e){ if(!/410|404|deleted|Not Found/i.test(e.message)) throw e; } },
+  async upcoming(){
+    const min=new Date().toISOString(), max=new Date(Date.now()+90*864e5).toISOString();
+    const r=await gfetch(`${this.base}?timeMin=${encodeURIComponent(min)}&timeMax=${encodeURIComponent(max)}&singleEvents=true&orderBy=startTime&maxResults=25&q=${encodeURIComponent(CAL_TAG)}`);
+    return r.items||[];
+  },
+};
+function bimbinganEvent(b){
+  const start=`${b.tanggal}T${b.mulai||"09:00"}:00`;
+  const endT=b.selesai||(()=>{const [hh,mm]=(b.mulai||"09:00").split(":").map(Number); const d=new Date(2000,0,1,hh,mm+60); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");})();
+  return {summary:`${CAL_TAG} Bimbingan – ${b.dengan}`, location:b.tempat||"", description:`Topik: ${b.topik||"-"}\nBab: ${b.bab||"-"}\nMode: ${b.mode||"-"}\n\nDicatat dari Ruang Disertasi.`,
+    start:{dateTime:start,timeZone:TZ}, end:{dateTime:`${b.tanggal}T${endT}:00`,timeZone:TZ},
+    reminders:{useDefault:false,overrides:[{method:"popup",minutes:1440},{method:"popup",minutes:60}]}};
+}
+function tenggatEvent(t){
+  return {summary:`${CAL_TAG} ${t.judul}`, description:(t.catatan||"")+"\n\nTenggat dari Ruang Disertasi.", start:{date:t.tanggal}, end:{date:addDays(t.tanggal,1)},
+    reminders:{useDefault:false,overrides:[{method:"popup",minutes:7*1440},{method:"popup",minutes:1440}]}};
+}
+
+/* ============================ PENYIMPANAN =========================== */
+let saveTimer=null, saving=false, dirty=false;
+function setSync(t){ document.getElementById("sync").textContent=t; }
+function queueSave(){
+  state.updated=new Date().toISOString(); dirty=true;
+  if(demo){ lsSet("rd_demo_state",JSON.stringify(state)); setSync("Tersimpan di browser"); return; }
+  setSync("Menyimpan…"); clearTimeout(saveTimer); saveTimer=setTimeout(flush,1200);
+}
+async function flush(){
+  if(saving){ saveTimer=setTimeout(flush,800); return; }
+  saving=true; dirty=false;
+  try{ await Drive.save(state); setSync(dirty?"Menyimpan…":"Tersimpan di Drive "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})); }
+  catch(e){ setSync("Gagal menyimpan"); toast("Gagal menyimpan ke Drive: "+e.message); dirty=true; }
+  finally{ saving=false; }
+}
+window.addEventListener("beforeunload",e=>{ if(dirty && !demo){ e.preventDefault(); e.returnValue=""; } });
+function migrate(s){ const b=blankState(); const o=Object.assign(b,s||{}); o.profil=Object.assign(blankState().profil,o.profil||{}); for(const k of ["bimbingan","revisi","file","tenggat","catatan","demoAgenda","demoSeminar"]) if(!Array.isArray(o[k])) o[k]=[]; for(const k of ["sub","extraSub","tahap"]) if(typeof o[k]!=="object"||!o[k]) o[k]={}; return o; }
+
+/* ============================ PERHITUNGAN =========================== */
+function jalur(){ return state.profil.jalur||""; }
+function babList(){
+  const j=jalur(); if(!TEMPLATE[j]) return [];
+  return TEMPLATE[j].map(b=>({...b, subs:[...b.s.map((t,i)=>({id:`${j}:${b.id}:${i}`,t,custom:false})), ...((state.extraSub[`${j}:${b.id}`]||[]).map(x=>({id:x.id,t:x.t,custom:true})))]}));
+}
+function subScore(id){ const st=(state.sub[id]||{}).status||"belum"; return (STATUS.find(s=>s[0]===st)||STATUS[0])[2]; }
+function babProgress(b){ if(!b.subs.length) return null; return b.subs.reduce((a,s)=>a+subScore(s.id),0)/b.subs.length; }
+function totalProgress(){ const all=babList().flatMap(b=>b.subs); if(!all.length) return 0; return all.reduce((a,s)=>a+subScore(s.id),0)/all.length; }
+function tahapItems(){ const j=jalur(); return TAHAP.map(t=>({...t, list:t.items.map((it,i)=>({id:`${t.id}:${i}`,t:it[0],j:it[1],w:it[2]})).filter(x=>x.j===S||!j||x.j===j)})); }
+function tahapProgress(){ const all=tahapItems().flatMap(t=>t.list); if(!all.length) return 0; return all.filter(x=>(state.tahap[x.id]||{}).done).length/all.length; }
+function semesterKe(){ const m=state.profil.semesterMulai; if(!m) return null; const a=new Date(m+"T00:00"), b=new Date(); const months=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth()); return Math.max(1,Math.floor(months/6)+1); }
+function jalurChip(j){ return j===K?h("span",{class:"chip kaji"},"Pengkajian"):j===C?h("span",{class:"chip cipta"},"Penciptaan"):h("span",{class:"chip"},"Semua"); }
+function pct(x){ return Math.round(x*100)+"%"; }
+function bar(x){ return h("div",{class:"bar-p",role:"progressbar","aria-valuemin":"0","aria-valuemax":"100","aria-valuenow":String(Math.round(x*100))},h("span",{style:`width:${Math.round(x*100)}%`})); }
+
+/* ============================== RENDER ============================== */
+const TABS=[["beranda","Beranda"],["agenda","Agenda Angkatan"],["bab","Bab & Subbab"],["angkatan","Daftar Angkatan"],["tahap","Tahapan Ujian"],["sertifikat","Sertifikat"],["bimbingan","Bimbingan"],["revisi","Daftar Revisi"],["file","File Drive"],["tenggat","Tenggat"],["catatan","Catatan"],["profil","Profil"]];
+function renderTabs(){
+  const nav=document.getElementById("tabs"); nav.hidden=false; nav.replaceChildren(
+    ...TABS.map(([k,l])=>h("button",{type:"button","aria-current":tab===k?"page":null,onclick:()=>{tab=k;render();window.scrollTo(0,0);}},l)));
+}
+function renderWho(){
+  const w=document.getElementById("who"); w.replaceChildren();
+  if(!me) return;
+  if(me.picture && safeUrl(me.picture)) w.append(h("img",{src:me.picture,alt:"",referrerpolicy:"no-referrer"}));
+  w.append(h("span",null,me.email||me.name||""));
+  w.append(h("button",{class:"btn sm sec",type:"button",onclick:logout},demo?"Keluar demo":"Keluar"));
+}
+function render(){
+  renderTabs(); renderWho();
+  const m=document.getElementById("main"); m.replaceChildren();
+  if(demo) m.append(h("div",{class:"banner demo"},h("strong",null,"Mode demo."), " Data hanya tersimpan di browser ini, dan Agenda Angkatan hanya berisi contoh yang Anda buat sendiri. Isi CLIENT_ID dan SHARED_CALENDAR_ID di kode (lihat README) untuk versi angkatan."));
+  if(!jalur() && tab!=="profil") m.append(h("div",{class:"banner demo"},"Pilih jalur Pengkajian atau Penciptaan dulu di ",h("button",{class:"btn sm",type:"button",onclick:()=>{tab="profil";render();}},"Profil")," agar checklist bab sesuai."));
+  const fn={angkatan:vAngkatan,beranda:vBeranda,agenda:vAgenda,sertifikat:vSertifikat,bab:vBab,tahap:vTahap,bimbingan:vBimbingan,revisi:vRevisi,file:vFile,tenggat:vTenggat,catatan:vCatatan,profil:vProfil}[tab];
+  m.append(fn());
+}
+
+/* ---------- Beranda ---------- */
+function agendaMini(){
+  const box=h("div",{class:"card",style:"border-color:var(--navy)"},
+    h("div",{class:"row"},h("h2",{style:"margin:0;flex:1"},"Agenda angkatan terdekat"),sharedOn()?h("button",{class:"btn sm sec",type:"button",onclick:()=>{tab="agenda";render();}},"Lihat semua"):null),
+    h("div",{class:"empty"},sharedOn()?"Memuat…":"Kalender angkatan belum diatur pengelola."));
+  if(!sharedOn()) return box;
+  loadAgenda(false).then(list=>{ const up=upcoming(list).slice(0,4); const l=box.lastChild; l.replaceWith(up.length?h("div",{class:"list"},up.map(a=>agendaItem(a,true))):h("div",{class:"empty"},"Belum ada agenda mendatang.")); })
+    .catch(e=>{ box.lastChild.replaceWith(agendaErr(e.message)); });
+  return box;
+}
+function vBeranda(){
+  const p=state.profil, sem=semesterKe();
+  const nextB=state.bimbingan.filter(b=>b.status!=="batal"&&b.status!=="selesai"&&daysUntil(b.tanggal)>=0).sort((a,b)=>(a.tanggal+a.mulai).localeCompare(b.tanggal+b.mulai))[0];
+  const openRev=state.revisi.filter(r=>r.status!=="selesai");
+  const nextT=state.tenggat.filter(t=>!t.done&&daysUntil(t.tanggal)>=0).sort((a,b)=>a.tanggal.localeCompare(b.tanggal)).slice(0,3);
+  const babs=babList();
+  return h("div",{class:"grid"},
+    h("div",null,h("h1",{style:"font-size:30px"},`Halo${p.nama?", "+p.nama.split(" ")[0]:""}`),
+      h("p",{class:"muted",style:"margin:6px 0 0"},p.judul?p.judul:"Lengkapi judul disertasi di Profil.")),
+    agendaMini(),
+    h("div",{class:"grid g4"},
+      h("div",{class:"card stat"},h("div",{class:"big"},pct(totalProgress())),h("div",{class:"lbl"},"progres naskah (bab–subbab)"),bar(totalProgress())),
+      h("div",{class:"card stat"},h("div",{class:"big"},pct(tahapProgress())),h("div",{class:"lbl"},"syarat tahapan ujian terpenuhi"),bar(tahapProgress())),
+      h("div",{class:"card stat"},h("div",{class:"big"},String(openRev.length)),h("div",{class:"lbl"},"butir revisi belum selesai")),
+      h("div",{class:"card stat"},h("div",{class:"big"},sem?("Smt "+sem):"—"),h("div",{class:"lbl"},sem?(sem<5?`Ujian Tertutup paling cepat Smt 5`:sem<=12?`Dalam rentang Ujian Tertutup (Smt 5–12)`:`Melewati batas Smt 12 Ujian Tertutup`):"isi awal studi di Profil"))),
+    h("div",{class:"grid g2"},
+      h("div",{class:"card"},h("h2",null,"Bimbingan berikutnya"),
+        nextB?h("div",null,h("div",{class:"title",style:"font-weight:700;font-size:17px"},`${fmtDate(nextB.tanggal)} · ${nextB.mulai||""}`),
+          h("div",null,`Dengan ${nextB.dengan}${nextB.mode?" · "+nextB.mode:""}`),h("div",{class:"muted small"},nextB.topik||""),
+          h("div",{class:"row",style:"margin-top:8px"},h("span",{class:"chip info"},relDays(daysUntil(nextB.tanggal))),nextB.calEventId?h("span",{class:"chip ok"},"Di Google Calendar"):null))
+        :h("div",{class:"empty"},"Belum ada jadwal bimbingan."),
+        h("div",{class:"row",style:"margin-top:12px"},h("button",{class:"btn sm",type:"button",onclick:()=>openBimbingan()},"+ Jadwalkan bimbingan"))),
+      h("div",{class:"card"},h("h2",null,"Tenggat terdekat"),
+        nextT.length?h("div",{class:"list"},nextT.map(t=>h("div",{class:"item"},h("div",{class:"body"},h("div",{class:"title"},t.judul),h("div",{class:"muted small"},fmtDate(t.tanggal))),h("span",{class:"chip "+(daysUntil(t.tanggal)<=7?"warn":"info")},relDays(daysUntil(t.tanggal))))))
+        :h("div",{class:"empty"},"Belum ada tenggat."),
+        h("div",{class:"row",style:"margin-top:12px"},h("button",{class:"btn sm sec",type:"button",onclick:()=>openTenggat()},"+ Tambah tenggat")))),
+    babs.length?h("div",{class:"card"},h("h2",null,"Progres per bab"),
+      h("table",{class:"mini"},h("tbody",null,babs.map(b=>{const pr=babProgress(b); return h("tr",null,h("td",{style:"width:55%"},b.t),h("td",null,pr==null?h("span",{class:"muted small"},"Tambah subbab"):bar(pr)),h("td",{style:"width:56px;text-align:right"},pr==null?"":pct(pr)));})))):null,
+    openRev.length?h("div",{class:"card"},h("h2",null,"Revisi yang menunggu"),h("div",{class:"list"},openRev.slice(0,5).map(revItem)),
+      openRev.length>5?h("button",{class:"btn sm ghost",type:"button",onclick:()=>{tab="revisi";render();}},`Lihat semua (${openRev.length})`):null):null
+  );
+}
+
+
+/* ---------- Agenda Angkatan (kalender bersama) ---------- */
+const sharedOn=()=>demo||!!CONFIG.SHARED_CALENDAR_ID;
+function normEvent(ev){
+  const sh=(ev.extendedProperties&&ev.extendedProperties.shared)||{}; const st=ev.start||{}, en=ev.end||{};
+  const allDay=!st.dateTime; const sd=st.dateTime?new Date(st.dateTime):new Date((st.date||"")+"T00:00");
+  const owner=(sh.rdOwner||(ev.creator&&ev.creator.email)||"").toLowerCase();
+  return {id:ev.id,jenis:sh.rdType||"kegiatan",judul:ev.summary||"(tanpa judul)",nama:sh.rdNama||(ev.creator&&(ev.creator.displayName||ev.creator.email))||"",owner,
+    start:sd,allDay,tanggal:allDay?st.date:st.dateTime.slice(0,10),mulai:allDay?"":st.dateTime.slice(11,16),selesai:(!allDay&&en.dateTime)?en.dateTime.slice(11,16):"",
+    tempat:ev.location||"",catatan:sh.rdCatatan||"",link:ev.htmlLink||"",invited:!!(ev.attendees&&ev.attendees.length),mine:!!me&&owner===(me.email||"").toLowerCase()};
+}
+async function loadAgenda(force){
+  if(demo) return state.demoAgenda.map(a=>({...a,start:new Date(a.tanggal+"T"+(a.mulai||"00:00")),mine:true}));
+  if(!CONFIG.SHARED_CALENDAR_ID) return [];
+  if(agCache.items && !force && Date.now()-agCache.at<120000) return agCache.items;
+  try{ agCache.items=(await Shared.list()).map(normEvent); agCache.err=null; agCache.at=Date.now(); }
+  catch(e){ agCache.err=/404|403|Not Found|forbidden/i.test(e.message)?"NOACCESS":e.message; agCache.items=null; throw new Error(agCache.err); }
+  return agCache.items;
+}
+function agendaErr(m){
+  if(m!=="NOACCESS") return h("div",{class:"banner err"},m);
+  return h("div",{class:"banner demo",style:"flex-direction:column;align-items:flex-start"},
+    h("strong",null,"Gabung dulu ke grup angkatan"),
+    h("span",null,`Agenda Angkatan hanya bisa dibuka anggota grup. Gabung memakai akun yang sama (${me?me.email:""}), lalu muat ulang halaman ini.`),
+    safeUrl(CONFIG.GROUP_URL)?h("a",{class:"btn sm",href:safeUrl(CONFIG.GROUP_URL),target:"_blank",rel:"noopener"},"Gabung ke grup angkatan"):h("span",{class:"small"},"Minta tautan grup ke pengelola aplikasi."));
+}
+function upcoming(list){ const t=new Date(todayISO()+"T00:00"); return list.filter(a=>a.start>=t).sort((a,b)=>a.start-b.start); }
+function jenisChip(k){ const j=jenisOf(k); return h("span",{class:"chip",style:`background:${j[2]}`},j[1]); }
+function agendaItem(a,compact){
+  const d=daysUntil(a.tanggal);
+  const dateBox=h("div",{style:"width:58px;flex-shrink:0;text-align:center;border:1px solid var(--line2);border-radius:10px;padding:6px 0;background:#fff"},
+    h("div",{style:"font-size:12px;color:var(--muted);text-transform:capitalize"},a.start.toLocaleDateString("id-ID",{month:"short"})),
+    h("div",{style:"font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;line-height:1.1"},String(a.start.getDate())),
+    h("div",{style:"font-size:12px;color:var(--muted)"},a.start.toLocaleDateString("id-ID",{weekday:"short"})));
+  return h("div",{class:"item"},dateBox,
+    h("div",{class:"body"},
+      h("div",{class:"row",style:"gap:6px"},jenisChip(a.jenis),d!=null&&d>=0?h("span",{class:"chip "+(d<=3?"warn":"info")},relDays(d)):null,a.mine&&!demo?h("span",{class:"chip ok"},"Agenda saya"):null),
+      h("div",{class:"title",style:"margin-top:4px"},a.judul),
+      h("div",{class:"small muted"},[a.allDay?"Seharian":(a.mulai+(a.selesai?"–"+a.selesai:"")+" "+(TZ==="Asia/Makassar"?"WITA":TZ==="Asia/Jayapura"?"WIT":TZ==="Asia/Jakarta"?"WIB":"")).trim(),a.nama?"oleh "+a.nama:""].filter(Boolean).join(" · ")),
+      !compact&&a.tempat?(safeUrl(a.tempat)?h("a",{class:"small",href:safeUrl(a.tempat),target:"_blank",rel:"noopener"},"Tautan rapat"):h("div",{class:"small"},a.tempat)):null,
+      !compact&&a.catatan?h("div",{class:"small",style:"white-space:pre-wrap;margin-top:2px"},a.catatan):null),
+    compact?null:h("div",{style:"display:flex;flex-direction:column;gap:6px"},
+      safeUrl(a.link)?h("a",{class:"btn sm sec",href:safeUrl(a.link),target:"_blank",rel:"noopener"},"Calendar"):null,
+      a.mine?h("button",{class:"btn sm sec",type:"button",onclick:()=>openAgenda(a)},"Ubah"):null));
+}
+let agFilter="semua";
+function vAgenda(){
+  const wrap=h("div",{class:"grid"});
+  wrap.append(h("div",{class:"row"},h("h1",{style:"font-size:26px"},"Agenda Angkatan"),h("span",{class:"spacer"}),
+    sharedOn()?h("button",{class:"btn",type:"button",onclick:()=>openAgenda()},"+ Umumkan agenda"):null));
+  wrap.append(h("p",{class:"muted small",style:"margin:0"},"Jadwal seminar dan ujian teman seangkatan, tenggat prodi, dan kegiatan bersama. Terlihat oleh semua anggota dan tersimpan di Google Calendar angkatan, jadi pengingatnya muncul di kalender masing-masing."));
+  if(!sharedOn()){ wrap.append(h("div",{class:"card empty"},"Pengelola belum mengisi ID kalender angkatan (SHARED_CALENDAR_ID). Lihat README langkah 3.")); return wrap; }
+  if(!demo && !state.agendaSubscribed){
+    const btn=h("button",{class:"btn",type:"button"},"Aktifkan pengingat");
+    btn.onclick=async()=>{ btn.disabled=true; btn.textContent="Mengaktifkan…"; try{ await Shared.subscribe(); state.agendaSubscribed=true; queueSave(); toast("Kalender angkatan ditambahkan dengan pengingat."); render(); }catch(e){ btn.disabled=false; btn.textContent="Aktifkan pengingat"; toast("Gagal: "+e.message); } };
+    wrap.append(h("div",{class:"card",style:"border-color:#F2C98A;background:#FFF8EC"},h("h3",null,"Satu langkah lagi: aktifkan pengingat"),
+      h("p",{class:"small",style:"margin:0 0 10px"},"Kalender Agenda Angkatan akan ditambahkan ke Google Calendar Anda, dengan pengingat 3 hari (email), 1 hari, dan 2 jam sebelum acara. Anda juga mendapat email setiap kali teman mengumumkan agenda baru."),btn));
+  }
+  wrap.append(h("div",{class:"seg",role:"group","aria-label":"Saring agenda"},[["semua","Semua"],["ujian","Seminar & ujian"],["tenggat","Tenggat"],["saya","Agenda saya"]].map(([k,l])=>h("button",{type:"button","aria-pressed":agFilter===k?"true":"false",onclick:()=>{agFilter=k;render();}},l))));
+  const box=h("div",{class:"card"},h("div",{class:"empty"},"Memuat agenda…")); wrap.append(box);
+  loadAgenda(false).then(list=>{
+    let up=upcoming(list);
+    if(agFilter==="ujian") up=up.filter(a=>!["tenggat","kegiatan"].includes(a.jenis));
+    if(agFilter==="tenggat") up=up.filter(a=>a.jenis==="tenggat");
+    if(agFilter==="saya") up=up.filter(a=>a.mine);
+    box.replaceChildren();
+    if(!up.length){ box.append(h("div",{class:"empty"},"Belum ada agenda mendatang. Umumkan jadwal seminar atau ujian Anda agar teman-teman tahu.")); return; }
+    let lastM="";
+    for(const a of up){ const m=a.start.toLocaleDateString("id-ID",{month:"long",year:"numeric"}); if(m!==lastM){ box.append(h("h3",{style:"margin:14px 0 2px;text-transform:capitalize"},m)); lastM=m; } box.append(agendaItem(a,false)); }
+    if(!demo) box.append(h("div",{class:"row",style:"margin-top:10px"},h("span",{class:"muted small"},"Diperbarui otomatis tiap 2 menit."),h("span",{class:"spacer"}),h("button",{class:"btn sm ghost",type:"button",onclick:()=>{agCache.items=null;render();}},"Muat ulang")));
+  }).catch(e=>{ box.replaceChildren(agendaErr(e.message)); });
+  return wrap;
+}
+function openAgenda(a,preset){
+  preset=preset||{};
+  const isNew=!a; const p=state.profil; const nm=p.nama||(me&&me.name)||"";
+  a=a?{...a}:{id:null,jenis:preset.jenis||"seminar",judul:"",tanggal:preset.tanggal||addDays(todayISO(),14),allDay:!!preset.allDay,mulai:"09:00",selesai:"11:00",tempat:"",catatan:preset.catatan||"",invited:false};
+  const autoTitle=j=>(j==="tenggat"||j==="kegiatan")?(preset.judul||""):`${jenisOf(j)[1]} — ${nm}`;
+  if(isNew) a.judul=preset.judul||autoTitle(a.jenis);
+  const dlg=document.getElementById("dlg");
+  const judul=h("input",{type:"text",name:"judul",value:a.judul,required:true});
+  const jenisSel=h("select",{name:"jenis",onchange:(e)=>{ if(isNew) judul.value=autoTitle(e.target.value); if(e.target.value==="tenggat"){ allDay.checked=true; times.hidden=true; } }},JENIS.map(([k,l])=>h("option",{value:k,selected:a.jenis===k?true:null},l)));
+  const allDay=h("input",{type:"checkbox",class:"check",id:"agall",checked:a.allDay,onchange:(e)=>{times.hidden=e.target.checked;}});
+  const times=h("div",{class:"fgrid",hidden:a.allDay?true:null},h("label",{class:"f"},"Mulai",h("input",{type:"time",name:"mulai",value:a.mulai||"09:00"})),h("label",{class:"f"},"Selesai",h("input",{type:"time",name:"selesai",value:a.selesai||""})));
+  const members=CONFIG.GROUP_EMAIL?[CONFIG.GROUP_EMAIL]:CONFIG.ALLOWED_EMAILS.filter(e=>!me||e.toLowerCase()!==(me.email||"").toLowerCase());
+  const invite=h("input",{type:"checkbox",class:"check",id:"aginv",checked:isNew?members.length>0:a.invited,disabled:(demo||!members.length)?true:null});
+  const f=h("form",{method:"dialog",onsubmit:async(e)=>{
+      e.preventDefault(); const el=e.target.elements;
+      const v={jenis:el.jenis.value,judul:judul.value.trim(),tanggal:el.tanggal.value,allDay:allDay.checked,mulai:el.mulai.value,selesai:el.selesai.value,tempat:el.tempat.value.trim(),catatan:el.catatan.value.trim()};
+      if(!v.judul||!v.tanggal) return;
+      if(!v.allDay && !v.selesai){ const [hh,mm]=(v.mulai||"09:00").split(":").map(Number); v.selesai=String(Math.min(23,hh+2)).padStart(2,"0")+":"+String(mm).padStart(2,"0"); }
+      const btn=e.target.querySelector("[type=submit]"); btn.disabled=true; btn.textContent="Menyimpan…";
+      try{
+        if(demo){ const rec={...a,...v,id:a.id||uid(),nama:nm,owner:"demo"}; delete rec.start; const i=state.demoAgenda.findIndex(x=>x.id===rec.id); if(i>=0) state.demoAgenda[i]=rec; else state.demoAgenda.push(rec); queueSave(); }
+        else{
+          const ev={summary:v.judul,location:v.tempat,
+            description:(v.catatan?v.catatan+"\n\n":"")+`Diumumkan oleh ${nm} (${me.email}) lewat Ruang Disertasi.`,
+            start:v.allDay?{date:v.tanggal}:{dateTime:`${v.tanggal}T${v.mulai}:00`,timeZone:TZ},
+            end:v.allDay?{date:addDays(v.tanggal,1)}:{dateTime:`${v.tanggal}T${v.selesai}:00`,timeZone:TZ},
+            extendedProperties:{shared:{rdType:v.jenis,rdOwner:me.email,rdNama:nm,rdCatatan:v.catatan.slice(0,900)}},
+            guestsCanModify:false,guestsCanInviteOthers:false,guestsCanSeeOtherGuests:true};
+          if(invite.checked && members.length) ev.attendees=members.map(email=>({email}));
+          else if(!isNew && a.invited && !invite.checked) ev.attendees=[];
+          await Shared.save(a.id,ev,invite.checked);
+          agCache.items=null;
+        }
+        dlg.close(); toast(isNew?"Agenda diumumkan ke angkatan.":"Agenda diperbarui."); render();
+      }catch(err){ btn.disabled=false; btn.textContent="Simpan"; toast("Gagal menyimpan agenda: "+err.message); }
+    }},
+    h("h2",null,isNew?"Umumkan agenda ke angkatan":"Ubah agenda"),
+    h("p",{class:"small muted",style:"margin:0"},"Agenda ini terlihat oleh semua anggota angkatan."),
+    h("label",{class:"f"},"Jenis",jenisSel),
+    h("label",{class:"f"},"Judul",judul),
+    h("label",{class:"f"},"Tanggal",h("input",{type:"date",name:"tanggal",value:a.tanggal,required:true})),
+    h("label",{class:"row small",style:"font-weight:500",for:"agall"},allDay,"Seharian (mis. tenggat)"),
+    times,
+    h("label",{class:"f"},"Tempat atau tautan rapat",h("input",{type:"text",name:"tempat",value:a.tempat,placeholder:"Ruang Seminar PS-SPD / https://zoom.us/…"})),
+    h("label",{class:"f"},"Keterangan",h("textarea",{name:"catatan",value:a.catatan,placeholder:"Judul disertasi, penguji, cara bergabung, dll."})),
+    h("label",{class:"row small",style:"font-weight:500",for:"aginv"},invite,demo?"Undang anggota (tidak tersedia di mode demo)":CONFIG.GROUP_EMAIL?"Kirim undangan ke semua anggota grup angkatan (email + masuk ke kalender pribadi mereka)":members.length?`Kirim undangan ke ${members.length} anggota (email + masuk ke kalender pribadi mereka)`:"Undang anggota (alamat grup angkatan belum diisi pengelola)"),
+    h("div",{class:"row"},
+      !isNew&&a.mine?h("button",{class:"btn danger",type:"button",onclick:async()=>{ if(!await askConfirm("Hapus agenda ini untuk semua anggota?","Hapus")) return;
+        try{ if(demo){ state.demoAgenda=state.demoAgenda.filter(x=>x.id!==a.id); queueSave(); } else { await Shared.remove(a.id); agCache.items=null; } dlg.close(); render(); }catch(e){ toast("Gagal menghapus: "+e.message); } }},"Hapus"):null,
+      h("span",{class:"spacer"}),h("button",{class:"btn sec",type:"button",onclick:()=>dlg.close()},"Batal"),h("button",{class:"btn",type:"submit"},"Simpan")));
+  dlg.replaceChildren(f); dlg.showModal();
+}
+
+
+/* ---------- Google Sheet bersama (Daftar Angkatan, Seminar, Peserta) ---------- */
+const sheetOn=()=>demo||!!CONFIG.SHEET_ID;
+const Sheet={
+  url(range){ return "https://sheets.googleapis.com/v4/spreadsheets/"+encodeURIComponent(CONFIG.SHEET_ID)+"/values/"+encodeURIComponent(range); },
+  async get(range){ const r=await gfetch(this.url(range)+"?majorDimension=ROWS"); return r.values||[]; },
+  async put(range,values){ return gfetch(this.url(range)+"?valueInputOption=RAW",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({range,majorDimension:"ROWS",values})}); },
+  async append(range,values){ return gfetch(this.url(range)+":append?valueInputOption=RAW&insertDataOption=INSERT_ROWS",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({majorDimension:"ROWS",values})}); },
+};
+function sheetErr(e){ return /403|404|permission|not found/i.test(e.message)?"Anda belum punya akses ke data angkatan. Pastikan sudah bergabung ke grup angkatan dengan akun ini.":e.message; }
+const isPengelola=()=>!!me&&!!CONFIG.PENGELOLA_EMAIL&&(me.email||"").toLowerCase()===CONFIG.PENGELOLA_EMAIL.toLowerCase();
+const myEmail=()=>((me&&me.email)||"").toLowerCase();
+
+/* ---------- Daftar Angkatan ---------- */
+const ROSTER_COLS=["no","nama","nim","peminatan","bidang","judul","promotor","ko1","ko2","email","diperbarui"];
+let rosterCache={rows:null,at:0};
+function toRoster(vals){ return vals.map((v,i)=>{ const o={row:i+2}; ROSTER_COLS.forEach((k,j)=>o[k]=(v[j]||"").toString()); return o; }).filter(r=>r.nama); }
+async function loadRoster(force){
+  if(demo){ if(!state.demoRoster) state.demoRoster=DEMO_ANGKATAN.map(r=>r.concat(["",""])); return toRoster(state.demoRoster).map(r=>({...r,email:r.email==="demo"?myEmail()||"demo":r.email})); }
+  if(!CONFIG.SHEET_ID) return [];
+  if(rosterCache.rows && !force && Date.now()-rosterCache.at<60000) return rosterCache.rows;
+  rosterCache.rows=toRoster(await Sheet.get("Angkatan!A2:K")); rosterCache.at=Date.now(); return rosterCache.rows;
+}
+async function saveRosterRow(r){
+  const vals=ROSTER_COLS.map(k=>k==="diperbarui"?new Date().toISOString().slice(0,16).replace("T"," "):(r[k]||""));
+  if(demo){ const i=r.row-2; vals[9]=r.email?"demo":""; state.demoRoster[i]=vals; queueSave(); return; }
+  await Sheet.put(`Angkatan!A${r.row}:K${r.row}`,[vals]); rosterCache.rows=null;
+}
+const mine=r=>!!r.email&&(r.email.toLowerCase()===myEmail()||(demo&&r.email==="demo"));
+const normNama=t=>(t||"").toLowerCase().replace(/[^a-z\s]/g," ").replace(/\s+/g," ").trim();
+function cocokAngkatan(list,nama){
+  const n=normNama(nama); if(!n) return null; const w=new Set(n.split(" ").filter(x=>x.length>2)); let best=null, sc=0;
+  for(const r of list){ const rw=normNama(r.nama).split(" ").filter(x=>x.length>2); const v=rw.filter(x=>w.has(x)).length/Math.max(rw.length,1); if(v>sc){sc=v;best=r;} }
+  return sc>=0.5?best:null;
+}
+function isiProfilDari(r,silent){
+  const p=state.profil;
+  Object.assign(p,{nama:r.nama,nim:r.nim,judul:r.judul,promotor:r.promotor,kopromotor1:r.ko1,kopromotor2:r.ko2});
+  if(r.bidang) p.bidang=r.bidang;
+  if(/pengkajian/i.test(r.peminatan)) p.jalur=K; else if(/penciptaan/i.test(r.peminatan)) p.jalur=C;
+  queueSave(); if(!silent){ toast("Profil terisi dari Daftar Angkatan."); render(); }
+}
+function openRosterEdit(r){
+  const dlg=document.getElementById("dlg");
+  const fld=(k,l,area)=>h("label",{class:"f"},l,area?h("textarea",{name:k,value:r[k]}):h("input",{type:"text",name:k,value:r[k],list:k==="bidang"?"bidang-list":null}));
+  dlg.replaceChildren(h("form",{method:"dialog",onsubmit:async(e)=>{
+      e.preventDefault(); const el=e.target.elements; const nr={...r};
+      for(const k of ["nama","nim","bidang","judul","promotor","ko1","ko2"]) nr[k]=el[k].value.replace(/\s+/g," ").trim();
+      nr.peminatan=el.peminatan.value;
+      if(!nr.nama){ toast("Nama wajib diisi."); return; }
+      const btn=e.target.querySelector("[type=submit]"); btn.disabled=true; btn.textContent="Menyimpan…";
+      try{ await saveRosterRow(nr); if(mine(nr)) isiProfilDari(nr,true); dlg.close(); toast("Data angkatan diperbarui."); render(); }
+      catch(err){ btn.disabled=false; btn.textContent="Simpan"; toast("Gagal menyimpan: "+sheetErr(err)); }
+    }},
+    h("h2",null,"Ubah data di Daftar Angkatan"),
+    h("p",{class:"small muted",style:"margin:0"},"Perubahan terlihat oleh semua anggota angkatan."),
+    fld("nama","Nama"),fld("nim","NIM"),
+    h("label",{class:"f"},"Peminatan",h("select",{name:"peminatan"},["","Pengkajian Seni","Penciptaan Seni"].map(v=>h("option",{value:v,selected:r.peminatan===v?true:null},v||"—")))),
+    fld("bidang","Bidang ilmu"),h("datalist",{id:"bidang-list"},BIDANG_ILMU.map(b=>h("option",{value:b}))),
+    fld("judul","Judul disertasi",true),fld("promotor","Promotor"),fld("ko1","Ko-Promotor I"),fld("ko2","Ko-Promotor II"),
+    h("div",{class:"row"},h("span",{class:"spacer"}),h("button",{class:"btn sec",type:"button",onclick:()=>dlg.close()},"Batal"),h("button",{class:"btn",type:"submit"},"Simpan"))));
+  dlg.showModal();
+}
+async function klaimBaris(r){
+  if(!await askConfirm(`Tandai "${r.nama}" sebagai data Anda? Setelah itu hanya Anda yang bisa mengubah baris ini.`,"Ya, ini saya")) return;
+  try{
+    if(!demo){ const fresh=(await loadRoster(true)).find(x=>x.row===r.row); if(fresh&&fresh.email&&!mine(fresh)){ toast("Baris ini sudah ditandai akun lain. Hubungi pengelola."); render(); return; } }
+    const nr={...r,email:demo?"demo":myEmail()}; await saveRosterRow(nr); isiProfilDari(nr,true); toast("Baris ditandai sebagai data Anda dan profil terisi."); render();
+  }catch(e){ toast("Gagal: "+sheetErr(e)); }
+}
+let angQ="";
+function vAngkatan(){
+  const wrap=h("div",{class:"grid"},
+    h("div",{class:"row"},h("h1",{style:"font-size:26px"},"Daftar Angkatan"),h("span",{class:"spacer"})),
+    h("p",{class:"muted small",style:"margin:0"},"Sumber awal: "+ANGKATAN_SUMBER+". Setiap mahasiswa bisa memperbaiki datanya sendiri, termasuk judul terbaru."));
+  if(!sheetOn()){ wrap.append(h("div",{class:"card empty"},"Pengelola belum mengisi SHEET_ID. Lihat README.")); return wrap; }
+  const search=h("input",{type:"search",placeholder:"Cari nama, NIM, judul, bidang, atau pembimbing…","aria-label":"Cari di daftar angkatan",value:angQ,style:"border:1px solid var(--line2);border-radius:10px;padding:9px 11px;min-height:42px;width:100%;font-size:15px;background:#fff"});
+  const box=h("div",{class:"card"},h("div",{class:"empty"},"Memuat…"));
+  wrap.append(search,box);
+  const pem=t=>/pengkajian/i.test(t)?h("span",{class:"chip kaji"},t):/penciptaan/i.test(t)?h("span",{class:"chip cipta"},t):h("span",{class:"chip"},"Peminatan belum diisi");
+  loadRoster(false).then(list=>{
+    const sudah=list.some(mine);
+    const draw=()=>{ const q=normNama(angQ);
+      const l=list.filter(r=>!q||normNama([r.nama,r.nim,r.peminatan,r.bidang,r.judul,r.promotor,r.ko1,r.ko2].join(" ")).includes(q));
+      box.replaceChildren(l.length?h("div",{class:"list"},l.map(r=>h("div",{class:"item"},
+        h("div",{style:"width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0"},r.no||"·"),
+        h("div",{class:"body"},
+          h("div",{class:"row",style:"gap:8px"},h("span",{class:"title"},r.nama),mine(r)?h("span",{class:"chip ok"},"Anda"):null),
+          h("div",{class:"row small",style:"gap:6px;margin-top:4px"},h("span",{class:"muted"},"NIM "+(r.nim||"—")),pem(r.peminatan),h("span",{class:"chip info"},r.bidang||"Bidang belum diisi")),
+          h("div",{style:"margin-top:6px;font-style:italic"},r.judul||"Judul belum diisi"),
+          h("table",{class:"mini",style:"margin-top:6px"},h("tbody",null,
+            h("tr",null,h("th",{scope:"row",style:"width:120px;font-weight:600"},"Promotor"),h("td",null,r.promotor)),
+            h("tr",null,h("th",{scope:"row",style:"font-weight:600"},"Ko-Promotor I"),h("td",null,r.ko1)),
+            h("tr",null,h("th",{scope:"row",style:"font-weight:600"},"Ko-Promotor II"),h("td",null,r.ko2)))),
+          h("div",{class:"row",style:"margin-top:8px;gap:8px"},
+            mine(r)||isPengelola()?h("button",{class:"btn sm sec",type:"button",onclick:()=>openRosterEdit(r)},mine(r)?"Ubah data saya":"Ubah (pengelola)"):null,
+            !r.email&&!sudah?h("button",{class:"btn sm ghost",type:"button",onclick:()=>klaimBaris(r)},"Ini saya"):null,
+            r.diperbarui?h("span",{class:"small muted"},"Diperbarui "+r.diperbarui):null))))):h("div",{class:"empty"},"Tidak ada yang cocok."));
+    };
+    search.oninput=(e)=>{angQ=e.target.value;draw();};
+    if(!sudah && !demo) box.before(h("div",{class:"banner demo"},"Temukan nama Anda lalu ketuk ",h("strong",null,"Ini saya"),". Setelah itu Anda bisa memperbaiki data dan judul Anda sendiri."));
+    draw();
+  }).catch(e=>box.replaceChildren(h("div",{class:"banner err"},sheetErr(e))));
+  return wrap;
+}
+function angkatanCard(){
+  const box=h("div",{class:"card",style:"border-color:var(--navy)"},h("h2",null,"Data dari Daftar Angkatan"),h("div",{class:"empty"},sheetOn()?"Memuat…":"Daftar angkatan belum diatur pengelola."));
+  if(!sheetOn()) return box;
+  loadRoster(false).then(list=>{
+    const own=list.find(mine);
+    if(own){ box.lastChild.replaceWith(h("div",null,
+      h("p",{class:"small muted",style:"margin-top:0"},`Terhubung dengan baris "${own.nama}" di Daftar Angkatan.`),
+      h("div",{class:"row"},h("button",{class:"btn",type:"button",onclick:()=>isiProfilDari(own)},"Isi profil dari data saya"),h("button",{class:"btn sec",type:"button",onclick:()=>openRosterEdit(own)},"Ubah data saya")))); return; }
+    const free=list.filter(r=>!r.email); const guess=cocokAngkatan(free,state.profil.nama||(me&&me.name));
+    const sel=h("select",{"aria-label":"Pilih nama Anda"},h("option",{value:""},"— pilih nama Anda —"),free.map(r=>h("option",{value:String(r.row),selected:guess&&guess.row===r.row?true:null},`${r.nama} (${r.nim})`)));
+    box.lastChild.replaceWith(h("div",null,
+      h("p",{class:"small muted",style:"margin-top:0"},"Pilih nama Anda untuk mengisi profil otomatis (NIM, peminatan, bidang, judul, dan pembimbing). Baris itu lalu ditandai sebagai milik Anda dan bisa Anda perbaiki sendiri."),
+      h("div",{class:"row"},h("div",{style:"flex:1;min-width:220px"},sel),h("button",{class:"btn",type:"button",onclick:()=>{ const r=free.find(x=>String(x.row)===sel.value); if(!r){toast("Pilih nama dulu.");return;} klaimBaris(r); }},"Ini saya, isi otomatis"))));
+  }).catch(e=>box.lastChild.replaceWith(h("div",{class:"banner err"},sheetErr(e))));
+  return box;
+}
+
+/* ---------- Sertifikat Seminar (pemateri) ---------- */
+const SEM_COLS=["id","judul","pemateri","email","nim","tanggal","mulai","selesai","kota","nomor","cover","status","dibuat","diperbarui"];
+const COVER_RATIO=310/571;
+let semCache={rows:null,at:0}, coverUrls={};
+function toSem(vals){ return vals.map((v,i)=>{ const o={row:i+2}; SEM_COLS.forEach((k,j)=>o[k]=(v[j]||"").toString()); return o; }).filter(r=>r.id); }
+async function loadSeminar(force){
+  if(demo) return state.demoSeminar.map((r,i)=>({...r,row:i+2}));
+  if(semCache.rows && !force && Date.now()-semCache.at<30000) return semCache.rows;
+  semCache.rows=toSem(await Sheet.get("Seminar!A2:N")); semCache.at=Date.now(); return semCache.rows;
+}
+async function saveSeminar(r,isNew){
+  r.diperbarui=new Date().toISOString(); if(isNew) r.dibuat=r.diperbarui;
+  if(demo){ const i=state.demoSeminar.findIndex(x=>x.id===r.id); const c={...r}; delete c.row; if(i>=0) state.demoSeminar[i]=c; else state.demoSeminar.push(c); queueSave(); return; }
+  const vals=[SEM_COLS.map(k=>r[k]||"")];
+  if(isNew) await Sheet.append("Seminar!A:N",vals); else await Sheet.put(`Seminar!A${r.row}:N${r.row}`,vals);
+  semCache.rows=null;
+}
+async function loadPeserta(id){
+  if(demo) return [];
+  const v=await Sheet.get("Peserta!A2:I");
+  return v.filter(x=>x[1]===id).map(x=>({waktu:x[0]||"",nama:x[2]||"",email:x[3]||"",instansi:x[4]||"",no:x[5]||"",status:x[6]||"",ket:x[8]||""}));
+}
+const formLink=id=>CONFIG.FORM_URL?CONFIG.FORM_URL+(CONFIG.FORM_URL.includes("?")?"&":"?")+"s="+encodeURIComponent(id):"";
+async function copyText(t,label){ try{ await navigator.clipboard.writeText(t); toast((label||"Teks")+" disalin."); }catch(e){ const ta=h("textarea",{value:t,style:"position:absolute;left:-9999px"}); document.body.append(ta); ta.select(); try{document.execCommand("copy"); toast((label||"Teks")+" disalin.");}catch(_){ toast("Salin manual: "+t); } ta.remove(); } }
+function cropCover(img,pos){
+  const W=930, H=Math.round(W/COVER_RATIO); const c=document.createElement("canvas"); c.width=W; c.height=H; const ctx=c.getContext("2d");
+  const iw=img.naturalWidth, ih=img.naturalHeight; const sc=Math.max(W/iw,H/ih); const dw=iw*sc, dh=ih*sc;
+  ctx.drawImage(img,(W-dw)*pos.x,(H-dh)*pos.y,dw,dh); return c;
+}
+async function coverSrc(r){
+  if(!r.cover) return null; if(coverUrls[r.cover]) return coverUrls[r.cover];
+  if(demo) return null;
+  try{ const b=await driveBlob(r.cover); coverUrls[r.cover]=URL.createObjectURL(b); return coverUrls[r.cover]; }catch(e){ return null; }
+}
+async function driveBlob(id){ const tok=await getToken(false); const r=await fetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`,{headers:{Authorization:"Bearer "+tok}}); if(!r.ok) throw new Error("Gambar tidak ditemukan ("+r.status+")"); return r.blob(); }
+function tglPanjang(iso){ if(!iso) return ""; return new Date(iso+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}); }
+function waktuTeks(m,s){ if(!m) return ""; const f=t=>t.replace(":","."); if(!s) return f(m)+" WITA"; const d=((+s.slice(0,2)*60+ +s.slice(3))-(+m.slice(0,2)*60+ +m.slice(3)))/60; return `${f(m)}–${f(s)} WITA`+(d>0?` (${String(Math.round(d*10)/10).replace(".",",")} Jam)`:""); }
+function previewSertifikat(r,src){
+  const t=(txt,st)=>h("div",{style:st},txt);
+  return h("div",{"aria-label":"Pratinjau sertifikat",style:"position:relative;width:100%;aspect-ratio:842/595;background:#fff;border:1px solid var(--line2);border-radius:8px;overflow:hidden;container-type:inline-size;font-family:Montserrat,Inter,sans-serif;color:#111"},
+    h("div",{style:"position:absolute;left:1.66%;top:2%;width:36.8%;height:96%;background:#D9D4CA;display:flex;align-items:center;justify-content:center;overflow:hidden"},
+      src?h("img",{src,alt:"Cover",style:"width:100%;height:100%;object-fit:cover"}):h("span",{style:"font-size:2.2cqw;color:#5A6075;text-align:center;padding:4%"},"Gambar cover")),
+    h("div",{style:"position:absolute;left:41.8%;top:4%;right:4%;display:flex;flex-direction:column"},
+      t("[logo ISI Bali]","font-size:1.4cqw;color:#999;height:7.5cqw"),
+      t("INSTITUT SENI INDONESIA BALI","font-size:1.25cqw;font-weight:700"),
+      t("PROGRAM STUDI SENI PROGRAM DOKTOR","font-size:0.95cqw"),
+      t("SERTIFIKAT","font-size:5.6cqw;line-height:1.1;margin-top:1.2cqw"),
+      t("Nomor: "+((r.nomor||"…").replace("{urut}","001")),"font-size:1.1cqw;font-weight:700"),
+      t("diberikan kepada","font-size:1.2cqw;margin-top:1.8cqw;color:#333"),
+      t("Nama Peserta","font-size:2.7cqw;font-weight:700;margin-top:2cqw"),
+      t("sebagai peserta dalam seminar","font-size:1.2cqw;margin-top:3.6cqw;color:#333"),
+      t(r.judul||"Judul seminar","font-size:2.15cqw;font-weight:700;line-height:1.2;margin-top:1.4cqw;max-width:48cqw"),
+      t(`${r.kota||"Denpasar"}, ${tglPanjang(r.tanggal)||"tanggal"}    ${waktuTeks(r.mulai,r.selesai)}`,"font-size:1.2cqw;margin-top:2.4cqw;color:#333;white-space:pre"),
+      t("Koordinator Program Studi Seni · tanda tangan & stempel dari template","font-size:1.05cqw;margin-top:1.6cqw;color:#777")));
+}
+function openSeminar(r){
+  const isNew=!r; const p=state.profil;
+  r=r?{...r}:{id:"S"+Date.now().toString(36).toUpperCase(),judul:"",pemateri:p.nama||(me&&me.name)||"",email:demo?"demo":myEmail(),nim:p.nim||"",tanggal:addDays(todayISO(),14),mulai:"09:00",selesai:"12:00",kota:"Denpasar",nomor:"",cover:"",status:"buka"};
+  const dlg=document.getElementById("dlg");
+  let img=null, pos={x:.5,y:.5}, newCover=null;
+  const cv=h("canvas",{style:"width:120px;aspect-ratio:310/571;border:1px solid var(--line2);border-radius:8px;background:#D9D4CA;object-fit:cover"});
+  const sx=h("input",{type:"range",min:"0",max:"1",step:"0.01",value:"0.5","aria-label":"Geser gambar mendatar",oninput:()=>{pos.x=+sx.value;draw();}});
+  const sy=h("input",{type:"range",min:"0",max:"1",step:"0.01",value:"0.5","aria-label":"Geser gambar tegak",oninput:()=>{pos.y=+sy.value;draw();}});
+  const sliders=h("div",{hidden:true,style:"display:flex;flex-direction:column;gap:6px;flex:1;min-width:160px"},h("span",{class:"small"},"Atur bagian gambar yang tampil:"),h("label",{class:"small"},"Kiri–kanan",sx),h("label",{class:"small"},"Atas–bawah",sy));
+  function draw(){ if(!img) return; newCover=cropCover(img,pos); cv.width=newCover.width; cv.height=newCover.height; cv.getContext("2d").drawImage(newCover,0,0); }
+  if(r.cover) coverSrc(r).then(src=>{ if(src&&!img){ const im=new Image(); im.onload=()=>{ cv.width=im.naturalWidth; cv.height=im.naturalHeight; cv.getContext("2d").drawImage(im,0,0); }; im.src=src; } });
+  const fileIn=h("input",{type:"file",accept:"image/png,image/jpeg,image/webp",onchange:async(e)=>{ const f=e.target.files[0]; if(!f) return; const im=new Image(); im.onload=()=>{ img=im; sliders.hidden=false; draw(); }; im.onerror=()=>toast("Gambar tidak bisa dibaca."); im.src=URL.createObjectURL(f); }});
+  const f=h("form",{method:"dialog",onsubmit:async(e)=>{
+      e.preventDefault(); const el=e.target.elements;
+      Object.assign(r,{judul:el.judul.value.replace(/\s+/g," ").trim(),pemateri:el.pemateri.value.trim(),tanggal:el.tanggal.value,mulai:el.mulai.value,selesai:el.selesai.value,kota:el.kota.value.trim()||"Denpasar",nomor:el.nomor.value.trim(),status:el.status.value});
+      if(!r.judul||!r.tanggal){ toast("Isi judul dan tanggal seminar."); return; }
+      if(isNew && !newCover){ toast("Unggah gambar cover dulu."); return; }
+      const btn=e.target.querySelector("[type=submit]"); btn.disabled=true; btn.textContent="Menyimpan…";
+      try{
+        if(newCover){
+          const blob=await new Promise(res=>newCover.toBlob(res,"image/jpeg",.9));
+          if(demo){ const u=URL.createObjectURL(blob); r.cover="demo-"+uid(); coverUrls[r.cover]=u; }
+          else{
+            const up=await Drive.upload(new File([blob],`Cover seminar - ${r.judul.slice(0,60)}.jpg`,{type:"image/jpeg"}),`Cover seminar - ${r.judul.slice(0,60)}.jpg`);
+            await gfetch(`https://www.googleapis.com/drive/v3/files/${up.id}/permissions`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:"reader",type:"anyone"})});
+            r.cover=up.id; coverUrls[up.id]=URL.createObjectURL(blob);
+          }
+        }
+        await saveSeminar(r,isNew); dlg.close(); toast(isNew?"Seminar terdaftar. Bagikan tautan formulir ke peserta.":"Seminar diperbarui."); semOpen=r.id; render();
+      }catch(err){ btn.disabled=false; btn.textContent="Simpan"; toast("Gagal menyimpan: "+sheetErr(err)); }
+    }},
+    h("h2",null,isNew?"Daftarkan seminar":"Ubah seminar"),
+    h("p",{class:"small muted",style:"margin:0"},"Desain sertifikat (logo, tanda tangan, stempel) sudah disiapkan pengelola. Anda cukup mengisi detail seminar dan mengunggah gambar cover."),
+    h("label",{class:"f"},"Judul seminar (tercetak di sertifikat)",h("textarea",{name:"judul",value:r.judul,required:true,placeholder:"mis. Cipta Fotografi Eksperimental Nilai Multikultural Masyarakat Bali Kontemporer"})),
+    h("label",{class:"f"},"Nama pemateri",h("input",{type:"text",name:"pemateri",value:r.pemateri})),
+    h("div",{class:"fgrid"},
+      h("label",{class:"f"},"Tanggal",h("input",{type:"date",name:"tanggal",value:r.tanggal,required:true})),
+      h("label",{class:"f"},"Mulai (WITA)",h("input",{type:"time",name:"mulai",value:r.mulai})),
+      h("label",{class:"f"},"Selesai (WITA)",h("input",{type:"time",name:"selesai",value:r.selesai}))),
+    h("div",{class:"fgrid"},
+      h("label",{class:"f"},"Kota",h("input",{type:"text",name:"kota",value:r.kota})),
+      h("label",{class:"f"},"Pengisian data sertifikat",h("select",{name:"status"},[["buka","Dibuka"],["tutup","Ditutup"]].map(([v,l])=>h("option",{value:v,selected:r.status===v?true:null},l))))),
+    h("label",{class:"f"},"Nomor sertifikat",h("input",{type:"text",name:"nomor",value:r.nomor,placeholder:"mis. Manual.1469/IT5.12/DT.06.03/2026"}),h("span",{class:"small muted",style:"font-weight:400"},"Nomor dari prodi, sama untuk semua peserta. Tulis {urut} jika ingin nomor urut peserta (001, 002, …).")),
+    h("div",{class:"f"},h("span",null,"Gambar cover (sisi kiri sertifikat)"),
+      h("div",{class:"row",style:"align-items:flex-start;gap:14px"},cv,h("div",{style:"display:flex;flex-direction:column;gap:8px;flex:1;min-width:160px"},fileIn,h("span",{class:"small muted",style:"font-weight:400"},"JPG/PNG, sebaiknya tegak. Gambar dipotong otomatis mengikuti kotak cover."),sliders))),
+    h("div",{class:"row"},h("span",{class:"spacer"}),h("button",{class:"btn sec",type:"button",onclick:()=>dlg.close()},"Batal"),h("button",{class:"btn",type:"submit"},"Simpan")));
+  dlg.replaceChildren(f); dlg.showModal();
+}
+let semOpen=null, qrReady=null;
+async function drawQR(el,text){
+  try{ if(!qrReady) qrReady=loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"); await qrReady; el.replaceChildren(); new QRCode(el,{text,width:168,height:168,correctLevel:QRCode.CorrectLevel.M}); }
+  catch(e){ el.replaceChildren(h("span",{class:"small muted"},"Kode QR tidak bisa dimuat.")); }
+}
+function seminarDetail(r){
+  const link=formLink(r.id);
+  const pv=h("div",null,previewSertifikat(r,coverUrls[r.cover]||null));
+  coverSrc(r).then(src=>{ if(src) pv.replaceChildren(previewSertifikat(r,src)); });
+  const qr=h("div",{style:"width:168px;height:168px;background:#fff;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center"},h("span",{class:"small muted"},link?"Memuat QR…":"—"));
+  if(link) drawQR(qr,link);
+  const pes=h("div",null,h("div",{class:"empty"},demo?"Daftar peserta tersedia setelah aplikasi terpasang.":"Memuat peserta…"));
+  const loadP=()=>{ if(demo) return; loadPeserta(r.id).then(list=>{
+    const ok=list.filter(x=>x.status==="Terkirim").length;
+    pes.replaceChildren(h("div",{class:"row",style:"margin-bottom:6px"},h("strong",null,`${list.length} peserta`),h("span",{class:"chip ok"},`${ok} terkirim`),list.length-ok?h("span",{class:"chip warn"},`${list.length-ok} tertunda/gagal`):null,h("span",{class:"spacer"}),h("button",{class:"btn sm ghost",type:"button",onclick:loadP},"Muat ulang")),
+      list.length?h("div",{style:"overflow-x:auto"},h("table",{class:"mini"},h("thead",null,h("tr",null,["No","Nama","Email","Status"].map(x=>h("th",{scope:"col"},x)))),h("tbody",null,list.map(x=>h("tr",null,h("td",null,x.no),h("td",null,x.nama),h("td",null,x.email),h("td",null,x.status)))))):h("div",{class:"empty"},"Belum ada peserta yang mengisi."));
+  }).catch(e=>pes.replaceChildren(h("div",{class:"banner err"},sheetErr(e)))); };
+  loadP();
+  const zoomText=`Silakan isi data untuk sertifikat seminar "${r.judul}" di tautan berikut. Sertifikat akan dikirim otomatis ke email Anda: ${link}`;
+  return h("div",{class:"grid",style:"margin-top:12px"},
+    h("div",{class:"grid g2",style:"align-items:start"},
+      h("div",null,h("h3",null,"Pratinjau sertifikat"),pv,h("p",{class:"small muted"},"Perkiraan tata letak. Logo, tanda tangan, stempel, dan watermark mengikuti template dari pengelola.")),
+      h("div",null,h("h3",null,"Tautan formulir peserta"),
+        link?h("div",{class:"grid",style:"gap:10px"},
+          h("div",{class:"row",style:"align-items:flex-start"},qr,h("div",{style:"flex:1;min-width:160px;display:flex;flex-direction:column;gap:8px"},
+            h("a",{href:safeUrl(link)||"#",target:"_blank",rel:"noopener",style:"word-break:break-all;font-size:13px"},link),
+            h("button",{class:"btn sm",type:"button",onclick:()=>copyText(link,"Tautan")},"Salin tautan"),
+            h("button",{class:"btn sm sec",type:"button",onclick:()=>copyText(zoomText,"Pesan untuk chat Zoom")},"Salin pesan untuk chat Zoom"))),
+          h("p",{class:"small muted",style:"margin:0"},`Peserta mengisi nama dan email, lalu sertifikat PDF dikirim otomatis. Formulir ${r.status==="buka"?"sedang dibuka":"sedang ditutup"} dan tertutup otomatis 2 hari setelah seminar.`))
+        :h("div",{class:"empty"},demo?"Tautan formulir muncul setelah aplikasi terpasang (FORM_URL).":"Pengelola belum mengisi FORM_URL."))),
+    h("div",{class:"row"},
+      h("button",{class:"btn sec",type:"button",onclick:()=>openSeminar(r)},"Ubah detail / cover"),
+      h("button",{class:"btn sec",type:"button",onclick:async()=>{ r.status=r.status==="buka"?"tutup":"buka"; try{ await saveSeminar(r,false); render(); }catch(e){ toast("Gagal: "+sheetErr(e)); } }},r.status==="buka"?"Tutup pengisian":"Buka pengisian"),
+      sharedOn()?h("button",{class:"btn sec",type:"button",onclick:()=>openAgenda(null,{jenis:"seminar",judul:`Seminar Publik Seni — ${r.pemateri}`,tanggal:r.tanggal,catatan:r.judul})},"Umumkan ke Agenda Angkatan"):null),
+    h("div",null,h("h3",null,"Peserta"),pes));
+}
+function vSertifikat(){
+  const wrap=h("div",{class:"grid"},
+    h("div",{class:"row"},h("h1",{style:"font-size:26px"},"Sertifikat Seminar"),h("span",{class:"spacer"}),sheetOn()?h("button",{class:"btn",type:"button",onclick:()=>openSeminar()},"+ Daftarkan seminar"):null),
+    h("p",{class:"muted small",style:"margin:0"},"Untuk pemateri Seminar Publik Seni. Daftarkan seminar dan unggah gambar cover, lalu bagikan tautan formulir di chat Zoom. Peserta mengisi nama dan email, dan sertifikat PDF dikirim otomatis ke email masing-masing."));
+  if(!sheetOn()){ wrap.append(h("div",{class:"card empty"},"Pengelola belum menyiapkan data sertifikat (SHEET_ID). Lihat README.")); return wrap; }
+  const box=h("div",{class:"grid"},h("div",{class:"card empty"},"Memuat seminar…")); wrap.append(box);
+  loadSeminar(false).then(list=>{
+    const own=list.filter(r=>demo||r.email.toLowerCase()===myEmail()||isPengelola()).sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+    if(!own.length){ box.replaceChildren(h("div",{class:"card empty"},"Belum ada seminar. Ketuk “+ Daftarkan seminar”.")); return; }
+    if(!semOpen) semOpen=own[0].id;
+    box.replaceChildren(...own.map(r=>h("div",{class:"card"},
+      h("div",{class:"row"},h("div",{style:"flex:1;min-width:0"},h("h2",{style:"margin:0"},r.judul),h("div",{class:"small muted"},`${tglPanjang(r.tanggal)} · ${waktuTeks(r.mulai,r.selesai)} · ${r.pemateri}`)),
+        h("span",{class:"chip "+(r.status==="buka"?"ok":"")},r.status==="buka"?"Formulir dibuka":"Formulir ditutup"),
+        h("button",{class:"btn sm ghost",type:"button",onclick:()=>{semOpen=semOpen===r.id?"_":r.id;render();}},semOpen===r.id?"Tutup":"Buka")),
+      semOpen===r.id?seminarDetail(r):null)));
+  }).catch(e=>box.replaceChildren(h("div",{class:"banner err"},sheetErr(e))));
+  return wrap;
+}
+
+/* ---------- Bab & Subbab ---------- */
+let openBab=new Set();
+function vBab(){
+  const babs=babList();
+  if(!babs.length) return h("div",{class:"card empty"},"Pilih jalur di Profil untuk memuat struktur bab sesuai Pedoman PS-SPD 2026.");
+  return h("div",null,
+    h("div",{class:"row",style:"margin-bottom:12px"},h("h1",{style:"font-size:26px"},"Bab & Subbab"),h("span",{class:"spacer"}),jalurChip(jalur())),
+    h("p",{class:"muted small",style:"margin-top:0"},"Struktur mengikuti daftar isi disertasi di lampiran pedoman. Ubah status tiap subbab dan tulis catatan; tambah subbab sendiri bila perlu (mis. untuk Bab Pembahasan)."),
+    h("div",{class:"row small muted",style:"margin-bottom:12px"},STATUS.map(s=>h("span",null,`${s[1]} = ${Math.round(s[2]*100)}%`))),
+    babs.map(b=>{
+      const pr=babProgress(b), key=`${jalur()}:${b.id}`;
+      const d=h("details",{class:"bab",open:openBab.has(key)?true:null},
+        h("summary",null,h("span",{class:"t"},b.t),h("span",{class:"small muted"},pr==null?"":pct(pr)),h("span",{style:"width:90px"},pr==null?null:bar(pr))),
+        h("div",{class:"inner"},
+          b.subs.length?b.subs.map(s=>subRow(s,key)):h("div",{class:"empty"},"Belum ada subbab. Tambahkan sesuai rancangan pembahasan Anda."),
+          h("form",{class:"row",style:"margin-top:10px",onsubmit:(e)=>{e.preventDefault(); const v=e.target.elements.t.value.trim(); if(!v) return; (state.extraSub[key]=state.extraSub[key]||[]).push({id:"x:"+uid(),t:v}); openBab.add(key); queueSave(); render();}},
+            h("input",{type:"text",name:"t",placeholder:"Tambah subbab, mis. 4.1 Konteks Historis","aria-label":"Nama subbab baru",style:"flex:1;min-width:180px"}),h("button",{class:"btn sm sec",type:"submit"},"Tambah"))));
+      d.addEventListener("toggle",()=>{ d.open?openBab.add(key):openBab.delete(key); });
+      return d;
+    }));
+}
+function subRow(s,key){
+  const st=state.sub[s.id]||{};
+  const files=state.file.filter(f=>f.subId===s.id);
+  const sel=h("select",{"aria-label":"Status "+s.t,onchange:(e)=>{ state.sub[s.id]={...st,status:e.target.value,tgl:todayISO()}; openBab.add(key); queueSave(); render(); }},
+    STATUS.map(x=>h("option",{value:x[0],selected:(st.status||"belum")===x[0]?true:null},x[1])));
+  let noteOpen=!!st.catatan;
+  const ta=h("textarea",{placeholder:"Catatan subbab (poin yang harus ditulis, masukan pembimbing…)","aria-label":"Catatan "+s.t,value:st.catatan||"",onchange:(e)=>{ state.sub[s.id]={...(state.sub[s.id]||{}),catatan:e.target.value}; queueSave(); }});
+  const note=h("div",{class:"note",hidden:noteOpen?null:true},ta);
+  return h("div",{class:"sub"},
+    h("div",null,h("div",{style:"font-weight:500"},s.t),
+      h("div",{class:"row small",style:"margin-top:4px;gap:6px"},
+        st.tgl?h("span",{class:"muted"},"Diperbarui "+fmtDate(st.tgl)):null,
+        files.map(f=>safeUrl(f.url)?h("a",{href:safeUrl(f.url),target:"_blank",rel:"noopener",class:"chip info"},f.nama):h("span",{class:"chip"},f.nama)),
+        h("button",{class:"btn sm ghost",type:"button",onclick:()=>{note.hidden=!note.hidden; if(!note.hidden) ta.focus();}},"Catatan"),
+        h("button",{class:"btn sm ghost",type:"button",onclick:()=>openFile({subId:s.id,bab:s.t})},"+ File"),
+        s.custom?h("button",{class:"btn sm ghost",type:"button",onclick:async()=>{ if(!await askConfirm("Hapus subbab ini?")) return; state.extraSub[key]=(state.extraSub[key]||[]).filter(x=>x.id!==s.id); delete state.sub[s.id]; queueSave(); render(); }},"Hapus"):null)),
+    sel, note);
+}
+
+/* ---------- Tahapan ---------- */
+const TAHAP_JENIS={t1:"seminar",t2:"kemajuan",t3:"kelayakan",t5:"tertutup",t6:"terbuka"};
+function vTahap(){
+  return h("div",null,
+    h("div",{class:"row",style:"margin-bottom:6px"},h("h1",{style:"font-size:26px"},"Tahapan Ujian"),h("span",{class:"spacer"}),h("span",{class:"muted small"},pct(tahapProgress())+" terpenuhi")),
+    h("p",{class:"muted small",style:"margin-top:0"},"Pedoman PS-SPD ISI Bali 2026, Bab IV.4 – VI.1. ",jalur()?"Hanya syarat untuk jalur Anda dan syarat umum yang ditampilkan.":"Pilih jalur di Profil untuk menyaring syarat."),
+    tahapItems().map((t,ti)=>{
+      const done=t.list.filter(x=>(state.tahap[x.id]||{}).done).length;
+      return h("div",{class:"card",style:"margin-bottom:14px"},
+        h("div",{class:"row"},h("span",{class:"chip",style:"background:var(--navy);color:#fff"},String(ti+1)),h("h2",{style:"margin:0;flex:1"},t.t),h("span",{class:"small muted"},`${done}/${t.list.length}`)),
+        t.id==="t1"?h("button",{class:"btn sm sec",type:"button",style:"margin:8px 8px 0 0",onclick:()=>{tab="sertifikat";render();window.scrollTo(0,0);}},"Siapkan sertifikat peserta"):null,
+        TAHAP_JENIS[t.id]&&sharedOn()?h("button",{class:"btn sm sec",type:"button",style:"margin-top:8px",onclick:()=>openAgenda(null,{jenis:TAHAP_JENIS[t.id]})},"Umumkan jadwal "+(t.id==="t1"?"seminar":"ujian")+" saya ke angkatan"):null,
+        h("div",{class:"muted small",style:"margin:4px 0 6px"},t.sub),
+        h("div",{class:"list"},t.list.map(x=>{
+          const st=state.tahap[x.id]||{};
+          const cb=h("input",{type:"checkbox",class:"check",checked:st.done,id:"c"+x.id.replace(":","_"),onchange:(e)=>{ state.tahap[x.id]={...st,done:e.target.checked,tanggal:e.target.checked?(st.tanggal||todayISO()):""}; queueSave(); render(); }});
+          return h("div",{class:"item"+(x.j===K?" kaji":x.j===C?" cipta":"")},cb,
+            h("div",{class:"body"},h("label",{for:cb.id,class:"title",style:"font-weight:500;cursor:pointer"},x.t),
+              h("div",{class:"row small",style:"gap:8px;margin-top:4px"},jalurChip(x.j),h("span",{class:"muted"},x.w),
+                st.done?h("input",{type:"date",value:st.tanggal||"","aria-label":"Tanggal terpenuhi",style:"width:auto;min-height:32px;padding:3px 8px;font-size:13px",onchange:(e)=>{ state.tahap[x.id]={...state.tahap[x.id],tanggal:e.target.value}; queueSave(); }}):null)));
+        })));
+    }));
+}
+
+/* ---------- Bimbingan ---------- */
+function vBimbingan(){
+  const list=[...state.bimbingan].sort((a,b)=>(b.tanggal+(b.mulai||"")).localeCompare(a.tanggal+(a.mulai||"")));
+  const up=list.filter(b=>b.status==="terjadwal"&&daysUntil(b.tanggal)>=0).reverse(), past=list.filter(b=>!(b.status==="terjadwal"&&daysUntil(b.tanggal)>=0));
+  const calBox=h("div",{class:"card"});
+  renderCal(calBox);
+  return h("div",{class:"grid"},
+    h("div",{class:"row"},h("h1",{style:"font-size:26px"},"Bimbingan"),h("span",{class:"spacer"}),h("button",{class:"btn",type:"button",onclick:()=>openBimbingan()},"+ Jadwalkan bimbingan")),
+    h("div",{class:"card"},h("h2",null,"Akan datang"),up.length?h("div",{class:"list"},up.map(bimItem)):h("div",{class:"empty"},"Tidak ada jadwal mendatang.")),
+    h("div",{class:"card"},h("h2",null,"Riwayat & logbook bimbingan"),past.length?h("div",{class:"list"},past.map(bimItem)):h("div",{class:"empty"},"Belum ada riwayat. Setelah bimbingan, tandai selesai dan catat hasilnya.")),
+    calBox);
+}
+function bimItem(b){
+  const nRev=state.revisi.filter(r=>r.bimbinganId===b.id).length;
+  return h("div",{class:"item"},
+    h("div",{class:"body"},
+      h("div",{class:"title"},`${fmtDate(b.tanggal)}${b.mulai?" · "+b.mulai:""} — ${b.dengan}`),
+      h("div",{class:"small muted"},[b.mode,b.tempat,b.bab].filter(Boolean).join(" · ")),
+      b.topik?h("div",{class:"small"},"Topik: "+b.topik):null,
+      b.hasil?h("div",{class:"small",style:"white-space:pre-wrap;margin-top:4px"},"Hasil: "+b.hasil):null,
+      h("div",{class:"row",style:"margin-top:6px;gap:6px"},
+        h("span",{class:"chip "+(b.status==="selesai"?"ok":b.status==="batal"?"":"info")},b.status==="selesai"?"Selesai":b.status==="batal"?"Batal":"Terjadwal"),
+        b.calEventId?(safeUrl(b.calLink)?h("a",{class:"chip ok",href:safeUrl(b.calLink),target:"_blank",rel:"noopener"},"Buka di Calendar"):h("span",{class:"chip ok"},"Di Calendar")):null,
+        nRev?h("span",{class:"chip warn"},`${nRev} butir revisi`):null)),
+    h("button",{class:"btn sm sec",type:"button",onclick:()=>openBimbingan(b)},"Ubah"));
+}
+async function renderCal(box){
+  box.replaceChildren(h("div",{class:"row"},h("h2",{style:"margin:0;flex:1"},"Agenda Google Calendar"),demo?null:h("button",{class:"btn sm sec",type:"button",onclick:()=>{calCache.items=null;renderCal(box);}},"Muat ulang")),
+    h("p",{class:"muted small",style:"margin:4px 0 8px"},`Acara 90 hari ke depan berlabel ${CAL_TAG} di kalender utama Anda.`));
+  if(demo){ box.append(h("div",{class:"empty"},"Tersedia setelah aplikasi tersambung ke akun Google.")); return; }
+  if(!calCache.items){ box.append(h("div",{class:"empty"},"Memuat…")); try{ calCache.items=await Cal.upcoming(); calCache.err=null; }catch(e){ calCache.err=e.message; } return renderCal(box); }
+  if(calCache.err){ box.append(h("div",{class:"banner err"},"Tidak bisa membaca Calendar: "+calCache.err)); return; }
+  if(!calCache.items.length){ box.append(h("div",{class:"empty"},"Belum ada acara.")); return; }
+  box.append(h("div",{class:"list"},calCache.items.map(ev=>{ const st=ev.start||{}; const d=st.dateTime?new Date(st.dateTime):new Date((st.date||"")+"T00:00");
+    return h("div",{class:"item"},h("div",{class:"body"},h("div",{class:"title"},(ev.summary||"").replace(CAL_TAG,"").trim()),h("div",{class:"small muted"},d.toLocaleString("id-ID",{weekday:"short",day:"numeric",month:"short",hour:st.dateTime?"2-digit":undefined,minute:st.dateTime?"2-digit":undefined}))),
+      safeUrl(ev.htmlLink)?h("a",{class:"btn sm sec",href:safeUrl(ev.htmlLink),target:"_blank",rel:"noopener"},"Buka"):null); })));
+}
+function openBimbingan(b){
+  const isNew=!b; b=b?{...b}:{id:uid(),tanggal:todayISO(),mulai:"10:00",selesai:"",dengan:"Promotor",mode:"Luring",tempat:"",topik:"",bab:"",hasil:"",status:"terjadwal",calEventId:null};
+  const dlg=document.getElementById("dlg");
+  const calCb=h("input",{type:"checkbox",name:"cal",class:"check",checked:isNew?!demo:!!b.calEventId,disabled:demo?true:null,id:"calcb"});
+  const f=h("form",{method:"dialog",onsubmit:async(e)=>{
+      e.preventDefault(); const el=e.target.elements;
+      Object.assign(b,{tanggal:el.tanggal.value,mulai:el.mulai.value,selesai:el.selesai.value,dengan:el.dengan.value,mode:el.mode.value,tempat:el.tempat.value.trim(),topik:el.topik.value.trim(),bab:el.bab.value.trim(),hasil:el.hasil.value.trim(),status:el.status.value});
+      if(!b.tanggal){ toast("Isi tanggal."); return; }
+      const btn=e.target.querySelector("[type=submit]"); btn.disabled=true; btn.textContent="Menyimpan…";
+      try{
+        if(!demo){
+          if(calCb.checked && b.status!=="batal"){ const ev=bimbinganEvent(b); const r=b.calEventId?await Cal.update(b.calEventId,ev):await Cal.create(ev); b.calEventId=r.id; b.calLink=r.htmlLink; }
+          else if(b.calEventId){ await Cal.remove(b.calEventId); b.calEventId=null; b.calLink=null; }
+          calCache.items=null;
+        }
+      }catch(err){ toast("Tersimpan, tapi Google Calendar gagal: "+err.message); }
+      const i=state.bimbingan.findIndex(x=>x.id===b.id); if(i>=0) state.bimbingan[i]=b; else state.bimbingan.push(b);
+      queueSave(); dlg.close(); render();
+      if(b.status==="selesai" && b.hasil && el.mkrev.checked) openRevisiBulk(b);
+    }},
+    h("h2",null,isNew?"Jadwalkan bimbingan":"Ubah bimbingan"),
+    h("div",{class:"fgrid"},
+      h("label",{class:"f"},"Tanggal",h("input",{type:"date",name:"tanggal",value:b.tanggal,required:true})),
+      h("label",{class:"f"},"Mulai",h("input",{type:"time",name:"mulai",value:b.mulai})),
+      h("label",{class:"f"},"Selesai",h("input",{type:"time",name:"selesai",value:b.selesai}))),
+    h("div",{class:"fgrid"},
+      h("label",{class:"f"},"Dengan",h("select",{name:"dengan"},PEMBIMBING.map(p=>h("option",{selected:b.dengan===p?true:null},p)))),
+      h("label",{class:"f"},"Mode",h("select",{name:"mode"},["Luring","Daring","Chat/Email"].map(p=>h("option",{selected:b.mode===p?true:null},p)))),
+      h("label",{class:"f"},"Status",h("select",{name:"status"},[["terjadwal","Terjadwal"],["selesai","Selesai"],["batal","Batal"]].map(([v,l])=>h("option",{value:v,selected:b.status===v?true:null},l))))),
+    h("label",{class:"f"},"Tempat / tautan rapat",h("input",{type:"text",name:"tempat",value:b.tempat,placeholder:"Ruang PS-SPD, Zoom, dll."})),
+    h("label",{class:"f"},"Bab yang dibahas",h("input",{type:"text",name:"bab",value:b.bab,placeholder:"mis. BAB III, 3.4"})),
+    h("label",{class:"f"},"Topik / yang akan dibawa",h("textarea",{name:"topik",value:b.topik})),
+    h("label",{class:"f"},"Hasil bimbingan (diisi setelah selesai, satu masukan per baris)",h("textarea",{name:"hasil",value:b.hasil})),
+    h("label",{class:"row small",style:"font-weight:500"},h("input",{type:"checkbox",name:"mkrev",class:"check",checked:isNew?null:true}),"Jadikan tiap baris hasil sebagai butir di Daftar Revisi"),
+    h("label",{class:"row small",style:"font-weight:500",for:"calcb"},calCb,demo?"Tambahkan ke Google Calendar (tidak tersedia di mode demo)":"Tambahkan/perbarui di Google Calendar (pengingat H-1 & 1 jam)"),
+    h("div",{class:"row"},
+      !isNew?h("button",{class:"btn danger",type:"button",onclick:async()=>{ if(!await askConfirm("Hapus catatan bimbingan ini?")) return; if(b.calEventId && !demo){ try{await Cal.remove(b.calEventId);}catch(e){toast("Acara Calendar gagal dihapus: "+e.message);} calCache.items=null; } state.bimbingan=state.bimbingan.filter(x=>x.id!==b.id); queueSave(); dlg.close(); render(); }},"Hapus"):null,
+      h("span",{class:"spacer"}),h("button",{class:"btn sec",type:"button",onclick:()=>dlg.close()},"Batal"),h("button",{class:"btn",type:"submit"},"Simpan")));
+  dlg.replaceChildren(f); dlg.showModal();
+}
+function openRevisiBulk(b){
+  const existing=new Set(state.revisi.filter(r=>r.bimbinganId===b.id).map(r=>r.isi));
+  const lines=b.hasil.split(/\n+/).map(s=>s.replace(/^[-•*\d.)\s]+/,"").trim()).filter(s=>s&&!existing.has(s));
+  if(!lines.length) return;
+  for(const isi of lines) state.revisi.push({id:uid(),isi,dari:b.dengan,bab:b.bab||"",status:"baru",tenggat:"",bimbinganId:b.id,dibuat:todayISO()});
+  queueSave(); toast(`${lines.length} butir ditambahkan ke Daftar Revisi`); render();
+}
+
+/* ---------- Revisi ---------- */
+let revFilter="aktif";
+function revItem(r){
+  const cb=h("input",{type:"checkbox",class:"check",checked:r.status==="selesai","aria-label":"Tandai selesai",onchange:(e)=>{ r.status=e.target.checked?"selesai":"baru"; r.selesaiTgl=e.target.checked?todayISO():""; queueSave(); render(); }});
+  const d=daysUntil(r.tenggat);
+  return h("div",{class:"item"},cb,
+    h("div",{class:"body"},h("div",{class:"title",style:r.status==="selesai"?"text-decoration:line-through;color:var(--muted)":""},r.isi),
+      h("div",{class:"row small",style:"gap:6px;margin-top:4px"},r.dari?h("span",{class:"chip"},r.dari):null,r.bab?h("span",{class:"chip info"},r.bab):null,
+        r.status==="proses"?h("span",{class:"chip warn"},"Sedang dikerjakan"):null,
+        r.tenggat&&r.status!=="selesai"?h("span",{class:"chip "+(d!=null&&d<=3?"warn":"")},"Tenggat "+fmtDate(r.tenggat)):null)),
+    h("button",{class:"btn sm sec",type:"button",onclick:()=>openRevisi(r)},"Ubah"));
+}
+function vRevisi(){
+  const all=state.revisi, shown=all.filter(r=>revFilter==="semua"?true:revFilter==="selesai"?r.status==="selesai":r.status!=="selesai");
+  return h("div",{class:"grid"},
+    h("div",{class:"row"},h("h1",{style:"font-size:26px"},"Daftar Revisi"),h("span",{class:"spacer"}),h("button",{class:"btn",type:"button",onclick:()=>openRevisi()},"+ Butir revisi")),
+    h("p",{class:"muted small",style:"margin:0"},"Kumpulkan masukan dari bimbingan dan ujian (Kemajuan, Kelayakan, Tertutup) sebagai tugas yang bisa dicentang."),
+    h("div",{class:"seg",role:"group","aria-label":"Saring"},[["aktif","Belum selesai"],["selesai","Selesai"],["semua","Semua"]].map(([k,l])=>h("button",{type:"button","aria-pressed":revFilter===k?"true":"false",onclick:()=>{revFilter=k;render();}},l))),
+    h("div",{class:"card"},shown.length?h("div",{class:"list"},shown.sort((a,b)=>(a.tenggat||"9").localeCompare(b.tenggat||"9")).map(revItem)):h("div",{class:"empty"},"Tidak ada butir.")));
+}
+function openRevisi(r){
+  const isNew=!r; r=r||{id:uid(),isi:"",dari:"Promotor",bab:"",status:"baru",tenggat:"",dibuat:todayISO()};
+  const dlg=document.getElementById("dlg");
+  const sumber=[...PEMBIMBING,"Ujian Kemajuan","Ujian Kelayakan","Ujian Tertutup","Seminar Publik"];
+  dlg.replaceChildren(h("form",{method:"dialog",onsubmit:(e)=>{ e.preventDefault(); const el=e.target.elements; const v=el.isi.value.trim(); if(!v) return;
+      Object.assign(r,{isi:v,dari:el.dari.value,bab:el.bab.value.trim(),status:el.status.value,tenggat:el.tenggat.value}); if(isNew) state.revisi.push(r); queueSave(); dlg.close(); render(); }},
+    h("h2",null,isNew?"Butir revisi baru":"Ubah butir revisi"),
+    h("label",{class:"f"},"Masukan / yang harus direvisi",h("textarea",{name:"isi",value:r.isi,required:true})),
+    h("div",{class:"fgrid"},
+      h("label",{class:"f"},"Dari",h("select",{name:"dari"},sumber.map(p=>h("option",{selected:r.dari===p?true:null},p)))),
+      h("label",{class:"f"},"Bab",h("input",{type:"text",name:"bab",value:r.bab,placeholder:"mis. 2.3"})),
+      h("label",{class:"f"},"Status",h("select",{name:"status"},[["baru","Baru"],["proses","Sedang dikerjakan"],["selesai","Selesai"]].map(([v,l])=>h("option",{value:v,selected:r.status===v?true:null},l)))),
+      h("label",{class:"f"},"Tenggat",h("input",{type:"date",name:"tenggat",value:r.tenggat}))),
+    h("div",{class:"row"},!isNew?h("button",{class:"btn danger",type:"button",onclick:()=>{ state.revisi=state.revisi.filter(x=>x.id!==r.id); queueSave(); dlg.close(); render(); }},"Hapus"):null,
+      h("span",{class:"spacer"}),h("button",{class:"btn sec",type:"button",onclick:()=>dlg.close()},"Batal"),h("button",{class:"btn",type:"submit"},"Simpan"))));
+  dlg.showModal();
+}
+
+/* ---------- File ---------- */
+let fileFilter="semua";
+function vFile(){
+  const jenis=[["semua","Semua"],["draft","Draf"],["revisi","Revisi"],["final","Final"],["ujian","Berkas ujian"],["lainnya","Lainnya"]];
+  const list=state.file.filter(f=>fileFilter==="semua"||f.jenis===fileFilter).sort((a,b)=>(b.tanggal||"").localeCompare(a.tanggal||""));
+  return h("div",{class:"grid"},
+    h("div",{class:"row"},h("h1",{style:"font-size:26px"},"File Drive"),h("span",{class:"spacer"}),h("button",{class:"btn",type:"button",onclick:()=>openFile()},"+ Tambah file")),
+    h("p",{class:"muted small",style:"margin:0"},demo?"Mode demo: simpan tautan file saja.":`Unggah file baru ke folder "${FOLDER_NAME}" di Drive Anda, pilih file yang sudah ada, atau tempel tautannya. File tetap milik Anda dan hanya Anda yang melihat daftar ini.`),
+    h("div",{class:"seg",role:"group","aria-label":"Saring jenis"},jenis.map(([k,l])=>h("button",{type:"button","aria-pressed":fileFilter===k?"true":"false",onclick:()=>{fileFilter=k;render();}},l))),
+    h("div",{class:"card"},list.length?h("div",{class:"list"},list.map(f=>h("div",{class:"item"},
+      h("div",{class:"body"},safeUrl(f.url)?h("a",{class:"title",href:safeUrl(f.url),target:"_blank",rel:"noopener"},f.nama):h("div",{class:"title"},f.nama),
+        h("div",{class:"row small",style:"gap:6px;margin-top:4px"},h("span",{class:"chip "+(f.jenis==="revisi"?"warn":f.jenis==="final"?"ok":"info")},({draft:"Draf",revisi:"Revisi",final:"Final",ujian:"Berkas ujian",lainnya:"Lainnya"})[f.jenis]||f.jenis),
+          f.versi?h("span",{class:"chip"},"v"+f.versi):null,f.bab?h("span",{class:"muted"},f.bab):null,h("span",{class:"muted"},fmtDate(f.tanggal))),
+        f.catatan?h("div",{class:"small muted",style:"margin-top:4px"},f.catatan):null),
+      h("button",{class:"btn sm sec",type:"button",onclick:()=>openFile(f)},"Ubah")))):h("div",{class:"empty"},"Belum ada file.")));
+}
+function openFile(f){
+  const isNew=!f||!f.id; const pre=f&&!f.id?f:{}; f=isNew?{id:uid(),nama:"",url:"",driveId:"",jenis:"draft",bab:pre.bab||"",subId:pre.subId||"",versi:"",tanggal:todayISO(),catatan:""}:{...f};
+  const dlg=document.getElementById("dlg");
+  const nama=h("input",{type:"text",name:"nama",value:f.nama,required:true,placeholder:"mis. Bab III Draf"});
+  const url=h("input",{type:"url",name:"url",value:f.url,placeholder:"https://docs.google.com/…"});
+  const status=h("div",{class:"small muted","aria-live":"polite"});
+  const fileIn=h("input",{type:"file",hidden:true,onchange:async(e)=>{ const file=e.target.files[0]; if(!file) return; status.textContent="Mengunggah "+file.name+"…";
+      try{ const r=await Drive.upload(file,file.name); f.driveId=r.id; url.value=r.webViewLink||""; if(!nama.value) nama.value=r.name; status.textContent="Terunggah ke Drive."; }catch(err){ status.textContent="Gagal mengunggah: "+err.message; } }});
+  const pickerOk=!demo&&CONFIG.API_KEY&&CONFIG.APP_ID;
+  dlg.replaceChildren(h("form",{method:"dialog",onsubmit:(e)=>{ e.preventDefault(); const el=e.target.elements; if(!nama.value.trim()) return;
+      const u=url.value.trim(); if(u && !safeUrl(u)){ toast("Tautan harus diawali https://"); return; }
+      Object.assign(f,{nama:nama.value.trim(),url:u,jenis:el.jenis.value,bab:el.bab.value.trim(),versi:el.versi.value.trim(),tanggal:el.tanggal.value,catatan:el.catatan.value.trim()});
+      const i=state.file.findIndex(x=>x.id===f.id); if(i>=0) state.file[i]=f; else state.file.push(f); queueSave(); dlg.close(); render(); }},
+    h("h2",null,isNew?"Tambah file":"Ubah file"),
+    demo?null:h("div",{class:"row"},h("button",{class:"btn sec",type:"button",onclick:()=>fileIn.click()},"Unggah ke Drive saya"),
+      pickerOk?h("button",{class:"btn sec",type:"button",onclick:()=>pickDrive((d)=>{ f.driveId=d.id; url.value=d.url; if(!nama.value) nama.value=d.name; status.textContent="Dipilih dari Drive."; })},"Pilih dari Drive"):null,fileIn),
+    status,
+    h("label",{class:"f"},"Nama file",nama),
+    h("label",{class:"f"},"Tautan (Google Drive/Docs atau https lain)",url),
+    h("div",{class:"fgrid"},
+      h("label",{class:"f"},"Jenis",h("select",{name:"jenis"},[["draft","Draf"],["revisi","Revisi"],["final","Final"],["ujian","Berkas ujian"],["lainnya","Lainnya"]].map(([v,l])=>h("option",{value:v,selected:f.jenis===v?true:null},l)))),
+      h("label",{class:"f"},"Versi",h("input",{type:"text",name:"versi",value:f.versi,placeholder:"mis. 2"})),
+      h("label",{class:"f"},"Tanggal",h("input",{type:"date",name:"tanggal",value:f.tanggal}))),
+    h("label",{class:"f"},"Bab / subbab",h("input",{type:"text",name:"bab",value:f.bab,placeholder:"mis. BAB II"})),
+    h("label",{class:"f"},"Catatan",h("textarea",{name:"catatan",value:f.catatan})),
+    h("div",{class:"row"},!isNew?h("button",{class:"btn danger",type:"button",onclick:async()=>{ if(!await askConfirm("Hapus dari daftar? File di Drive tidak ikut terhapus.")) return; state.file=state.file.filter(x=>x.id!==f.id); queueSave(); dlg.close(); render(); }},"Hapus"):null,
+      h("span",{class:"spacer"}),h("button",{class:"btn sec",type:"button",onclick:()=>dlg.close()},"Batal"),h("button",{class:"btn",type:"submit"},"Simpan"))));
+  dlg.showModal();
+}
+let pickerReady=null;
+async function pickDrive(cb){
+  try{
+    if(!pickerReady) pickerReady=loadScript("https://apis.google.com/js/api.js").then(()=>new Promise(r=>gapi.load("picker",r)));
+    await pickerReady; const tok=await getToken(false);
+    const dlg=document.getElementById("dlg"); dlg.close();
+    const p=new google.picker.PickerBuilder().addView(google.picker.ViewId.DOCS).setOAuthToken(tok).setDeveloperKey(CONFIG.API_KEY).setAppId(CONFIG.APP_ID)
+      .setCallback(d=>{ if(d.action===google.picker.Action.PICKED){ const doc=d.docs[0]; dlg.showModal(); cb({id:doc.id,name:doc.name,url:doc.url}); } else if(d.action===google.picker.Action.CANCEL){ dlg.showModal(); } }).build();
+    p.setVisible(true);
+  }catch(e){ toast("Picker gagal: "+e.message); }
+}
+
+/* ---------- Tenggat ---------- */
+function vTenggat(){
+  const list=[...state.tenggat].sort((a,b)=>a.tanggal.localeCompare(b.tanggal));
+  const saran=[["Pengajuan Seminar Publik Seni"],["Ujian Hasil Kemajuan"],["Ujian Hasil Kelayakan"],["Batas daftar Ujian Tertutup (2 bulan setelah lulus Kelayakan)"],["Ujian Tertutup"],["Serahkan 9 naskah & 25 ringkasan (H-7 Ujian Terbuka)"],["Ujian Terbuka"]];
+  return h("div",{class:"grid"},
+    h("div",{class:"row"},h("h1",{style:"font-size:26px"},"Tenggat"),h("span",{class:"spacer"}),h("button",{class:"btn",type:"button",onclick:()=>openTenggat()},"+ Tenggat")),
+    h("p",{class:"muted small",style:"margin:0"},"Tenggat pribadi dikirim ke Google Calendar Anda (pengingat H-7 dan H-1). Tenggat yang berlaku untuk semua, seperti batas pendaftaran ujian dari prodi, umumkan di Agenda Angkatan."),
+    h("div",{class:"card"},list.length?h("div",{class:"list"},list.map(t=>{ const d=daysUntil(t.tanggal);
+      return h("div",{class:"item"},h("input",{type:"checkbox",class:"check",checked:t.done,"aria-label":"Tandai selesai",onchange:(e)=>{t.done=e.target.checked;queueSave();render();}}),
+        h("div",{class:"body"},h("div",{class:"title",style:t.done?"text-decoration:line-through;color:var(--muted)":""},t.judul),h("div",{class:"small muted"},fmtDate(t.tanggal)+(t.catatan?" · "+t.catatan:"")),
+          h("div",{class:"row",style:"gap:6px;margin-top:4px"},!t.done?h("span",{class:"chip "+(d<0?"":d<=7?"warn":"info")},relDays(d)):null,t.calEventId?h("span",{class:"chip ok"},"Di Calendar"):null)),
+        h("button",{class:"btn sm sec",type:"button",onclick:()=>openTenggat(t)},"Ubah")); })):h("div",{class:"empty"},"Belum ada tenggat.")),
+    h("div",{class:"card"},h("h3",null,"Saran tenggat dari pedoman"),h("div",{class:"row",style:"gap:8px"},saran.map(([s])=>h("button",{class:"btn sm sec",type:"button",onclick:()=>openTenggat(null,s)},"+ "+s)))));
+}
+function openTenggat(t,judul){
+  const isNew=!t; t=t?{...t}:{id:uid(),judul:judul||"",tanggal:addDays(todayISO(),14),catatan:"",done:false,calEventId:null};
+  const dlg=document.getElementById("dlg");
+  const calCb=h("input",{type:"checkbox",class:"check",id:"tcal",checked:isNew?!demo:!!t.calEventId,disabled:demo?true:null});
+  dlg.replaceChildren(h("form",{method:"dialog",onsubmit:async(e)=>{ e.preventDefault(); const el=e.target.elements; if(!el.judul.value.trim()||!el.tanggal.value) return;
+      Object.assign(t,{judul:el.judul.value.trim(),tanggal:el.tanggal.value,catatan:el.catatan.value.trim()});
+      const btn=e.target.querySelector("[type=submit]"); btn.disabled=true;
+      try{ if(!demo){ if(calCb.checked){ const ev=tenggatEvent(t); const r=t.calEventId?await Cal.update(t.calEventId,ev):await Cal.create(ev); t.calEventId=r.id; } else if(t.calEventId){ await Cal.remove(t.calEventId); t.calEventId=null; } calCache.items=null; } }
+      catch(err){ toast("Tersimpan, tapi Google Calendar gagal: "+err.message); }
+      const i=state.tenggat.findIndex(x=>x.id===t.id); if(i>=0) state.tenggat[i]=t; else state.tenggat.push(t); queueSave(); dlg.close(); render(); }},
+    h("h2",null,isNew?"Tenggat baru":"Ubah tenggat"),
+    h("label",{class:"f"},"Judul",h("input",{type:"text",name:"judul",value:t.judul,required:true})),
+    h("label",{class:"f"},"Tanggal",h("input",{type:"date",name:"tanggal",value:t.tanggal,required:true})),
+    h("label",{class:"f"},"Catatan",h("input",{type:"text",name:"catatan",value:t.catatan})),
+    h("label",{class:"row small",style:"font-weight:500",for:"tcal"},calCb,demo?"Google Calendar tidak tersedia di mode demo":"Tampilkan di Google Calendar pribadi"),
+    sharedOn()?h("button",{class:"btn sm sec",type:"button",onclick:()=>{ const el=dlg.querySelector("form").elements; dlg.close(); openAgenda(null,{jenis:"tenggat",judul:el.judul.value.trim(),tanggal:el.tanggal.value,allDay:true,catatan:el.catatan.value.trim()}); }},"Bagikan tenggat ini ke Agenda Angkatan"):null,
+    h("div",{class:"row"},!isNew?h("button",{class:"btn danger",type:"button",onclick:async()=>{ if(t.calEventId&&!demo){ try{await Cal.remove(t.calEventId);}catch(e){} calCache.items=null; } state.tenggat=state.tenggat.filter(x=>x.id!==t.id); queueSave(); dlg.close(); render(); }},"Hapus"):null,
+      h("span",{class:"spacer"}),h("button",{class:"btn sec",type:"button",onclick:()=>dlg.close()},"Batal"),h("button",{class:"btn",type:"submit"},"Simpan"))));
+  dlg.showModal();
+}
+
+/* ---------- Catatan ---------- */
+function vCatatan(){
+  const list=[...state.catatan].sort((a,b)=>(b.tanggal||"").localeCompare(a.tanggal||""));
+  return h("div",{class:"grid"},
+    h("div",{class:"row"},h("h1",{style:"font-size:26px"},"Catatan Riset"),h("span",{class:"spacer"})),
+    h("p",{class:"muted small",style:"margin:0"},"Jurnal lapangan, ide, kutipan, atau daftar narasumber. Hanya Anda yang bisa membacanya."),
+    h("form",{class:"card",style:"display:flex;flex-direction:column;gap:10px",onsubmit:(e)=>{ e.preventDefault(); const el=e.target.elements; const isi=el.isi.value.trim(); if(!isi) return;
+        state.catatan.push({id:uid(),tanggal:todayISO(),label:el.label.value,isi}); queueSave(); render(); }},
+      h("label",{class:"f"},"Catatan baru",h("textarea",{name:"isi",placeholder:"Tulis catatan…"})),
+      h("div",{class:"row"},h("select",{name:"label","aria-label":"Label",style:"width:auto"},["Ide","Lapangan","Kutipan & sumber","Narasumber","Karya","Lainnya"].map(x=>h("option",null,x))),h("span",{class:"spacer"}),h("button",{class:"btn",type:"submit"},"Simpan catatan"))),
+    h("div",{class:"card"},list.length?h("div",{class:"list"},list.map(c=>h("div",{class:"item"},h("div",{class:"body"},h("div",{class:"row small",style:"gap:6px"},h("span",{class:"chip info"},c.label||"Catatan"),h("span",{class:"muted"},fmtDate(c.tanggal))),
+        h("div",{style:"white-space:pre-wrap;margin-top:6px"},c.isi)),
+      h("button",{class:"btn sm ghost",type:"button",onclick:async()=>{ if(!await askConfirm("Hapus catatan?")) return; state.catatan=state.catatan.filter(x=>x.id!==c.id); queueSave(); render(); }},"Hapus")))):h("div",{class:"empty"},"Belum ada catatan.")));
+}
+
+/* ---------- Profil ---------- */
+let bidangLain=false;
+function bidangField(){
+  const p=state.profil, isLain=bidangLain||(!!p.bidang&&!BIDANG_ILMU.includes(p.bidang));
+  const other=h("input",{type:"text",value:BIDANG_ILMU.includes(p.bidang)?"":p.bidang,placeholder:"Tulis bidang ilmu Anda","aria-label":"Bidang ilmu lainnya",onchange:(e)=>{p.bidang=e.target.value.trim();queueSave();}});
+  return h("div",{class:"fgrid",style:"margin-top:12px"},
+    h("label",{class:"f"},"Bidang ilmu",h("select",{onchange:(e)=>{ const v=e.target.value; if(v==="__lain"){ bidangLain=true; if(BIDANG_ILMU.includes(p.bidang)) p.bidang=""; } else { bidangLain=false; p.bidang=v; } queueSave(); render(); }},
+      h("option",{value:""},"—"),BIDANG_ILMU.map(b=>h("option",{selected:p.bidang===b?true:null},b)),h("option",{value:"__lain",selected:isLain?true:null},"Lainnya (isi sendiri)"))),
+    isLain?h("label",{class:"f"},"Bidang ilmu lainnya",other):null);
+}
+function vProfil(){
+  const p=state.profil;
+  const fld=(k,l,type="text",ph="")=>h("label",{class:"f"},l,h("input",{type,value:p[k]||"",placeholder:ph,onchange:(e)=>{p[k]=e.target.value.trim();queueSave();}}));
+  return h("div",{class:"grid"},
+    h("h1",{style:"font-size:26px"},"Profil Disertasi"),
+    angkatanCard(),
+    h("div",{class:"card"},h("h2",null,"Jalur"),
+      h("div",{class:"seg",role:"group","aria-label":"Jalur disertasi"},[[K,"Pengkajian Seni"],[C,"Penciptaan Seni"]].map(([k,l])=>h("button",{type:"button","aria-pressed":p.jalur===k?"true":"false",onclick:async()=>{ if(p.jalur&&p.jalur!==k&&!await askConfirm("Ganti jalur? Status bab jalur sebelumnya tetap tersimpan.")) return; p.jalur=k; queueSave(); render(); }},l))),
+      h("p",{class:"muted small"},"Menentukan struktur Bab & Subbab dan syarat ujian yang ditampilkan.")),
+    h("div",{class:"card"},h("h2",null,"Data diri & disertasi"),
+      h("div",{class:"fgrid"},fld("nama","Nama lengkap"),fld("nim","NIM"),fld("semesterMulai","Awal studi (Semester 1)","date")),
+      h("div",{style:"margin-top:12px"},h("label",{class:"f"},"Judul disertasi",h("textarea",{value:p.judul,onchange:(e)=>{p.judul=e.target.value.trim();queueSave();}}))),
+      bidangField()),
+    p.jalur===C&&KARYA_MIN[p.bidang]?h("div",{class:"item cipta",style:"margin:0;border-radius:12px"},h("div",{class:"body"},h("span",{class:"chip cipta"},"Penciptaan")," ",h("strong",null,`Ketentuan karya ${p.bidang}: `),KARYA_MIN[p.bidang])):null,
+    h("div",{class:"card"},h("h2",null,"Tim pembimbing"),h("div",{class:"fgrid"},fld("promotor","Promotor"),fld("kopromotor1","Kopromotor I"),fld("kopromotor2","Kopromotor II"))),
+    h("p",{class:"muted small"},"Ruang Disertasi · alat bantu mandiri mahasiswa PS-SPD ISI Bali. Ketentuan diringkas dari Pedoman Proposal dan Disertasi PS-SPD ISI Bali 2026. ",h("a",{href:"privasi.html",target:"_blank",rel:"noopener"},"Kebijakan privasi")));
+}
+
+/* ============================ LOGIN / BOOT ========================== */
+function vLogin(msg){
+  document.getElementById("tabs").hidden=true; renderWho();
+  const m=document.getElementById("main");
+  const btn=h("button",{class:"btn",type:"button",style:"font-size:16px;padding:12px 18px"},demo?"Coba mode demo":"Masuk dengan Google");
+  btn.onclick=async()=>{ btn.disabled=true; btn.textContent="Menghubungkan…"; try{ await login(true); }catch(e){ btn.disabled=false; btn.textContent=demo?"Coba mode demo":"Masuk dengan Google"; vLogin(e.message); } };
+  m.replaceChildren(h("div",{class:"login card"},
+    h("div",{class:"small muted",style:"letter-spacing:.12em;text-transform:uppercase;font-weight:600"},"PS-SPD ISI Bali · "+CONFIG.ANGKATAN),
+    h("h1",null,"Ruang Disertasi"),
+    h("p",null,"Supaya tidak ada yang terlewat: agenda angkatan (jadwal seminar dan ujian teman, tenggat prodi) dengan pengingat di Google Calendar, plus alat bantu pribadi untuk checklist bab–subbab, tahapan ujian, bimbingan, revisi, dan file Drive."),
+    h("p",{class:"muted small"},"Dikelola oleh "+(CONFIG.PENGELOLA||"pengelola angkatan")+". Agenda Angkatan terlihat oleh semua anggota. Checklist, revisi, catatan, dan file Anda tersimpan di Google Drive milik sendiri dan tidak bisa dilihat orang lain."),
+    msg?h("div",{class:"banner err"},msg):null, btn,
+    !demo?h("p",{class:"muted small",style:"margin-top:14px"},"Masuk dengan akun Gmail Anda sendiri. Jika Google menampilkan \"Google belum memverifikasi aplikasi ini\", klik Lanjutan lalu Buka Ruang Disertasi, kemudian centang semua izin. ",h("a",{href:"privasi.html",target:"_blank",rel:"noopener"},"Kebijakan privasi")):null));
+}
+async function login(interactive){
+  if(demo){ me={email:"Mode demo",name:"Demo"}; const s=lsGet("rd_demo_state"); state=migrate(s?JSON.parse(s):null); lsSet("rd_demo_on","1"); render(); return; }
+  if(!tokenClient) await initGoogle();
+  await getToken(interactive);
+  const info=await gfetch("https://www.googleapis.com/oauth2/v3/userinfo");
+  const email=(info.email||"").toLowerCase();
+  if(CONFIG.ALLOWED_EMAILS.length && !CONFIG.ALLOWED_EMAILS.map(x=>x.toLowerCase()).includes(email)){ try{google.accounts.oauth2.revoke(accessToken,()=>{});}catch(e){} accessToken=null; throw new Error(`Email ${email} belum terdaftar di angkatan ini. Hubungi pengelola.`); }
+  me={email, name:info.name, picture:info.picture};
+  setSync("Memuat data…");
+  const loaded=await Drive.load();
+  state=migrate(loaded);
+  if(!state.profil.nama && info.name) state.profil.nama=info.name;
+  if(!state.profil.nim && CONFIG.SHEET_ID) tab="profil";
+  setSync(loaded?"Tersinkron dengan Drive":"Data baru");
+  render();
+}
+function logout(){
+  if(demo){ lsSet("rd_demo_on",""); me=null; vLogin(); return; }
+  if(dirty) flush();
+  try{ if(accessToken) google.accounts.oauth2.revoke(accessToken,()=>{}); }catch(e){}
+  accessToken=null; me=null; state=blankState(); lsSet("rd_consented",""); consented=false; setSync(""); vLogin();
+}
+(async function boot(){
+  consented=lsGet("rd_consented")==="1";
+  if(demo){ if(lsGet("rd_demo_on")==="1") return login(false); return vLogin(); }
+  vLogin();
+  try{ await initGoogle(); }catch(e){ vLogin("Tidak bisa memuat layanan login Google. Periksa koneksi internet."); }
+})();
+</script>
+</body>
+</html>
