@@ -32,6 +32,7 @@ header.top .who img{width:28px;height:28px;border-radius:50%}
 header.top .brand small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:11px;letter-spacing:.06em;color:#AEB6D0;text-transform:uppercase}
 .menu-btn{display:none;background:transparent;border:0;color:#fff;width:44px;height:44px;margin-left:-8px;border-radius:10px;cursor:pointer;align-items:center;justify-content:center}
 .menu-btn:hover{background:rgba(255,255,255,.1)}
+.menu-btn[hidden]{display:none!important}
 /* Tata letak: menu di sisi kiri (layar lebar) atau laci yang bisa dibuka (layar sempit). */
 .shell{display:flex;align-items:flex-start}
 .shell>main.wrap{flex:1;min-width:0;max-width:1120px;margin:0 auto;padding:24px 28px 64px}
@@ -347,6 +348,7 @@ function blankState(){
     sub:{}, extraSub:{}, tahap:{}, demoRoster:null, demoSeminar:[], bimbingan:[], revisi:[], file:[], tenggat:[], catatan:[], jadwal:[], panduanTutup:false, panduanSelesai:{}, kalLapis:{bimbingan:true,tenggat:true,agenda:true}, demoAgenda:[], agendaSubscribed:false, folderId:null, updated:null};
 }
 let state=blankState();
+let pilihAkun=false; // true: tampilkan pemilih akun Google pada masuk berikutnya
 let me=null;            // {email,name,picture}
 let demo=!CONFIG.CLIENT_ID;
 let tab="beranda";
@@ -368,7 +370,10 @@ function getToken(interactive){
       if(!google.accounts.oauth2.hasGrantedAllScopes(r,...SCOPES.split(" ").filter(s=>s.startsWith("https")))){ reject(new Error("Izin Drive/Kalender tidak diberikan. Masuk lagi dan centang semua izin.")); return; }
       accessToken=r.access_token; tokenExp=Date.now()+(+r.expires_in||3600)*1000; consented=true; lsSet("rd_consented","1"); resolve(accessToken); };
     tokenHandlers.err=(e)=>{ pendingToken=null; reject(new Error(e && e.type==="popup_closed"?"Jendela login ditutup.":"Login dibatalkan atau diblokir browser.")); };
-    tokenClient.requestAccessToken({prompt:(interactive && !consented)?"consent":""});
+    // hint: akun terakhir yang dipakai, agar Google tidak menampilkan pemilih akun lagi.
+    const hint=pilihAkun?undefined:(lsGet("rd_last_email")||undefined);
+    tokenClient.requestAccessToken({prompt:pilihAkun?"select_account":((interactive && !consented)?"consent":""),hint});
+    pilihAkun=false;
   });
   return pendingToken;
 }
@@ -1599,7 +1604,9 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape" && document.getElem
 function vLogin(msg){
   document.getElementById("side").hidden=true; document.getElementById("menuBtn").hidden=true; bukaMenu(false); renderWho();
   const m=document.getElementById("main");
-  const btn=h("button",{class:"btn",type:"button",style:"font-size:16px;padding:12px 18px"},demo?"Coba mode demo":"Masuk dengan Google");
+  const akunLalu=!demo&&lsGet("rd_last_email");
+  const btn=h("button",{class:"btn",type:"button",style:"font-size:16px;padding:12px 18px;max-width:100%;overflow:hidden;text-overflow:ellipsis"},demo?"Coba mode demo":akunLalu?"Masuk sebagai "+akunLalu:"Masuk dengan Google");
+  const gantiAkun=akunLalu?h("button",{class:"btn sm ghost",type:"button",style:"margin-top:8px",onclick:()=>{ lsSet("rd_last_email",""); pilihAkun=true; vLogin(); }},"Pakai akun Google lain"):null;
   /* Login Google hanya diizinkan dari alamat resmi aplikasi. File yang dibuka langsung dari komputer
      (file://) atau salinan di alamat lain akan ditolak Google dengan "Error 400: invalid_request". */
   const resmi=(()=>{ try{ return new URL(CONFIG.APP_URL).origin; }catch(e){ return ""; } })();
@@ -1621,6 +1628,7 @@ function vLogin(msg){
     h("p",null,"Supaya tidak ada yang terlewat: agenda angkatan (jadwal seminar dan ujian teman, tenggat prodi) dengan pengingat di Google Calendar, plus alat bantu pribadi untuk checklist bab–subbab, tahapan ujian, bimbingan, revisi, dan file Drive."),
     h("p",{class:"muted small"},"Dikelola oleh "+(CONFIG.PENGELOLA||"pengelola angkatan")+". Agenda Angkatan terlihat oleh semua anggota. Checklist, revisi, catatan, dan file Anda tersimpan di Google Drive milik sendiri dan tidak bisa dilihat orang lain."),
     peringatan, msg?h("div",{class:"banner err"},msg):null, salahAlamat?h("a",{class:"btn",href:CONFIG.APP_URL,style:"font-size:16px;padding:12px 18px"},"Buka alamat resmi"):btn,
+    salahAlamat?null:gantiAkun,
     h("div",{"data-pasang-slot":"btn sec",style:"margin-top:10px"}),
     !demo?h("p",{class:"muted small",style:"margin-top:14px"},"Masuk dengan akun Gmail Anda sendiri. Aplikasi hanya meminta nama, email, dan akses Drive terbatas untuk menyimpan catatan Anda. ",h("a",{href:"privasi.html",target:"_blank",rel:"noopener"},"Kebijakan privasi")):null));
   tampilkanTombolPasang();
@@ -1633,7 +1641,7 @@ async function login(interactive){
   const info=await gfetch("https://www.googleapis.com/oauth2/v3/userinfo");
   const email=(info.email||"").toLowerCase();
   if(CONFIG.ALLOWED_EMAILS.length && !CONFIG.ALLOWED_EMAILS.map(x=>x.toLowerCase()).includes(email)){ try{google.accounts.oauth2.revoke(accessToken,()=>{});}catch(e){} accessToken=null; throw new Error(`Email ${email} belum terdaftar di angkatan ini. Hubungi pengelola.`); }
-  me={email, name:info.name, picture:info.picture};
+  me={email, name:info.name, picture:info.picture}; lsSet("rd_last_email",email);
   setSync("Memuat data…");
   const loaded=await Drive.load();
   state=migrate(loaded);
@@ -1644,8 +1652,9 @@ async function login(interactive){
 function logout(){
   if(demo){ lsSet("rd_demo_on",""); me=null; vLogin(); return; }
   if(dirty) flush();
-  try{ if(accessToken) google.accounts.oauth2.revoke(accessToken,()=>{}); }catch(e){}
-  accessToken=null; me=null; state=blankState(); lsSet("rd_consented",""); consented=false; setSync(""); vLogin();
+  // Izin Google tidak dicabut, supaya masuk berikutnya cukup satu ketukan.
+  // Di komputer bersama, cabut lewat myaccount.google.com/permissions; "Ganti akun" di halaman masuk melupakan akun ini.
+  accessToken=null; me=null; state=blankState(); setSync(""); vLogin();
 }
 (async function boot(){
   consented=lsGet("rd_consented")==="1";
