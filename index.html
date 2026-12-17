@@ -172,6 +172,7 @@ const CONFIG = {
   GROUP_URL: "https://groups.google.com/g/s3seni-isibali-2025",          // tautan untuk bergabung ke grup, mis. "https://groups.google.com/g/s3seni-isibali-2025"
   ALLOWED_EMAILS: [],     // opsional: kosongkan agar semua akun Gmail bisa masuk
   ANGKATAN: "S3 Seni ISI Bali Angkatan 2025",
+  APP_URL: "https://diditprast-bit.github.io/ruang-disertasi/", // alamat resmi aplikasi (login Google hanya berfungsi di sini)
   PENGELOLA: "Didit Prasetyo Nugroho", // nama pengelola aplikasi, tampil di halaman masuk
 };
 const SCOPES = [
@@ -1470,13 +1471,27 @@ function vLogin(msg){
   document.getElementById("tabs").hidden=true; renderWho();
   const m=document.getElementById("main");
   const btn=h("button",{class:"btn",type:"button",style:"font-size:16px;padding:12px 18px"},demo?"Coba mode demo":"Masuk dengan Google");
+  /* Login Google hanya diizinkan dari alamat resmi aplikasi. File yang dibuka langsung dari komputer
+     (file://) atau salinan di alamat lain akan ditolak Google dengan "Error 400: invalid_request". */
+  const resmi=(()=>{ try{ return new URL(CONFIG.APP_URL).origin; }catch(e){ return ""; } })();
+  const lokal=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const salahAlamat=!demo && resmi && location.origin!==resmi && !lokal;
+  const inApp=/FBAN|FBAV|Instagram|Line\/|Telegram|TikTok|; wv\)|WhatsApp|Snapchat/i.test(navigator.userAgent||"");
+  const salinTautan=()=>{ const t=CONFIG.APP_URL||location.href; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Tautan disalin. Tempel di Chrome atau Safari."),()=>toast(t)); };
+  const peringatan=salahAlamat
+    ? h("div",{class:"banner err"},h("span",null,h("b",null,"Halaman ini dibuka dari alamat yang salah. "),
+        location.protocol==="file:"?"Anda membuka file index.html langsung dari komputer. ":"",
+        "Google hanya mengizinkan masuk dari alamat resmi aplikasi: ",h("a",{href:CONFIG.APP_URL,style:"word-break:break-all"},CONFIG.APP_URL)))
+    : (!demo && inApp ? h("div",{class:"banner demo"},h("span",null,h("b",null,"Buka di Chrome atau Safari. "),
+        "Anda membuka halaman ini dari dalam aplikasi lain (misalnya Instagram, Telegram, atau LINE). Google memblokir login dari browser seperti ini."),
+        h("button",{class:"btn sm sec",type:"button",onclick:salinTautan},"Salin tautan")) : null);
   btn.onclick=async()=>{ btn.disabled=true; btn.textContent="Menghubungkan…"; try{ await login(true); }catch(e){ btn.disabled=false; btn.textContent=demo?"Coba mode demo":"Masuk dengan Google"; vLogin(e.message); } };
   m.replaceChildren(h("div",{class:"login card"},
     h("div",{class:"small muted",style:"letter-spacing:.12em;text-transform:uppercase;font-weight:600"},"PS-SPD ISI Bali · "+CONFIG.ANGKATAN),
     h("h1",null,"Ruang Disertasi"),
     h("p",null,"Supaya tidak ada yang terlewat: agenda angkatan (jadwal seminar dan ujian teman, tenggat prodi) dengan pengingat di Google Calendar, plus alat bantu pribadi untuk checklist bab–subbab, tahapan ujian, bimbingan, revisi, dan file Drive."),
     h("p",{class:"muted small"},"Dikelola oleh "+(CONFIG.PENGELOLA||"pengelola angkatan")+". Agenda Angkatan terlihat oleh semua anggota. Checklist, revisi, catatan, dan file Anda tersimpan di Google Drive milik sendiri dan tidak bisa dilihat orang lain."),
-    msg?h("div",{class:"banner err"},msg):null, btn,
+    peringatan, msg?h("div",{class:"banner err"},msg):null, salahAlamat?h("a",{class:"btn",href:CONFIG.APP_URL,style:"font-size:16px;padding:12px 18px"},"Buka alamat resmi"):btn,
     !demo?h("p",{class:"muted small",style:"margin-top:14px"},"Masuk dengan akun Gmail Anda sendiri. Jika Google menampilkan \"Google belum memverifikasi aplikasi ini\", klik Lanjutan lalu Buka Ruang Disertasi, kemudian centang semua izin. ",h("a",{href:"privasi.html",target:"_blank",rel:"noopener"},"Kebijakan privasi")):null));
 }
 async function login(interactive){
