@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ruang Disertasi · PS-SPD ISI Bali</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1B2340">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Ruang Disertasi">
 <meta name="claude:search" content="Aplikasi web alat bantu disertasi doktoral seni: checklist bab dan subbab, checklist tahapan ujian, jadwal bimbingan, daftar revisi, file draf, tenggat, dan catatan riset. Pengguna masuk dengan Google; data tersimpan di Drive masing-masing. Tampilan navy dan krem dengan penanda hijau toska dan merah muda. Mirip planner atau tracker tesis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Montserrat:wght@400;600;700&display=swap">
@@ -516,7 +521,8 @@ function renderTabs(){
   nav.replaceChildren(...MENU_GRUP.flatMap(([g,keys])=>[
     h("div",{class:"grp"},g),
     ...keys.filter(k=>label[k]).map(k=>h("button",{type:"button",class:"nav","aria-current":tab===k?"page":null,onclick:()=>{ tab=k; bukaMenu(false); render(); window.scrollTo(0,0); }},ikon(k),label[k]))
-  ]), h("div",{class:"side-foot"},"Dikelola oleh "+(CONFIG.PENGELOLA||"pengelola angkatan")+". ",h("a",{href:"privasi.html",target:"_blank",rel:"noopener"},"Privasi")));
+  ]), h("div",{class:"side-foot"},h("div",{"data-pasang-slot":"btn sm sec",style:"margin-bottom:10px"}),"Dikelola oleh "+(CONFIG.PENGELOLA||"pengelola angkatan")+". ",h("a",{href:"privasi.html",target:"_blank",rel:"noopener"},"Privasi")));
+  tampilkanTombolPasang();
 }
 function renderWho(){
   const w=document.getElementById("who"); w.replaceChildren();
@@ -1471,7 +1477,7 @@ function vPanduan(){
     ["Siapa yang bisa melihat data saya?","Checklist, kalender pribadi, bimbingan, revisi, catatan, dan file hanya bisa dilihat oleh Anda, karena tersimpan di Google Drive Anda sendiri. Yang terlihat oleh teman hanya data Anda di Daftar Angkatan dan agenda yang Anda umumkan di Agenda Angkatan."],
     ["Pengingat tidak muncul di HP.","Pastikan jadwal dicentang “Kirim ke Google Calendar”, aplikasi Google Calendar terpasang di HP dengan akun yang sama, dan notifikasinya aktif."],
     ["Agenda Angkatan atau Daftar Angkatan tidak bisa dibuka.","Pastikan Anda sudah bergabung ke grup angkatan dengan Gmail yang sama dan permintaan bergabung sudah disetujui pengelola. Setelah itu muat ulang halaman."],
-    ["Bisa dipakai di HP?","Bisa. Buka alamat aplikasi di Chrome atau Safari, lalu pilih “Tambahkan ke Layar Utama” supaya terbuka seperti aplikasi."],
+    ["Bagaimana membukanya lagi tanpa mengetik alamat?","Pasang sebagai aplikasi. Di Android atau laptop (Chrome/Edge), ketuk tombol “⤓ Pasang aplikasi” di menu kiri atau di halaman masuk, atau ikon pasang di bilah alamat. Di iPhone, buka di Safari, ketuk Bagikan, lalu “Tambahkan ke Layar Utama”. Setelah itu cukup ketuk ikon Ruang Disertasi, lalu “Masuk dengan Google” sekali."],
     ["Data saya hilang?","Data tersimpan otomatis di Google Drive (lihat tulisan “Tersimpan di Drive” di atas). Pastikan Anda masuk dengan akun Google yang sama."],
   ];
   return h("div",{class:"grid"},
@@ -1527,6 +1533,34 @@ function vProfil(){
     h("p",{class:"muted small"},"Ruang Disertasi · alat bantu mandiri mahasiswa PS-SPD ISI Bali. Ketentuan diringkas dari Pedoman Proposal dan Disertasi PS-SPD ISI Bali 2026. ",h("a",{href:"privasi.html",target:"_blank",rel:"noopener"},"Kebijakan privasi")));
 }
 
+/* ===================== PASANG SEBAGAI APLIKASI (PWA) ===================== */
+let pasangPrompt=null;
+const sudahTerpasang=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); pasangPrompt=e; tampilkanTombolPasang(); });
+window.addEventListener("appinstalled",()=>{ pasangPrompt=null; tampilkanTombolPasang(); toast("Ruang Disertasi terpasang. Buka dari ikon di layar Anda."); });
+if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+function tombolPasang(cls){
+  if(sudahTerpasang()) return null;
+  if(pasangPrompt) return h("button",{type:"button",class:cls||"btn sm sec","data-pasang":"1",onclick:async()=>{ const p=pasangPrompt; pasangPrompt=null; p.prompt(); try{ await p.userChoice; }catch(e){} tampilkanTombolPasang(); }},"⤓ Pasang aplikasi");
+  if(isIOS) return h("button",{type:"button",class:cls||"btn sm sec","data-pasang":"1",onclick:petunjukIOS},"⤓ Pasang di layar utama");
+  return null;
+}
+function petunjukIOS(){
+  const dlg=document.getElementById("dlg");
+  dlg.replaceChildren(h("form",{method:"dialog"},h("h2",null,"Pasang di iPhone atau iPad"),
+    h("ol",{class:"small",style:"padding-left:20px;line-height:1.7"},
+      h("li",null,"Buka halaman ini di Safari."),
+      h("li",null,"Ketuk tombol Bagikan (kotak dengan panah ke atas)."),
+      h("li",null,"Pilih “Tambahkan ke Layar Utama”, lalu ketuk Tambah.")),
+    h("p",{class:"small muted"},"Ikon Ruang Disertasi akan muncul di layar utama seperti aplikasi lain."),
+    h("div",{class:"row"},h("span",{class:"spacer"}),h("button",{class:"btn",type:"submit"},"Mengerti"))));
+  dlg.showModal();
+}
+function tampilkanTombolPasang(){
+  document.querySelectorAll("[data-pasang-slot]").forEach(slot=>{ const b=tombolPasang(slot.dataset.pasangSlot); slot.replaceChildren(...(b?[b]:[])); });
+}
+
 /* ============================ LOGIN / BOOT ========================== */
 document.getElementById("menuBtn").addEventListener("click",()=>bukaMenu(!document.getElementById("side").classList.contains("open")));
 document.getElementById("scrim").addEventListener("click",()=>bukaMenu(false));
@@ -1556,8 +1590,11 @@ function vLogin(msg){
     h("p",null,"Supaya tidak ada yang terlewat: agenda angkatan (jadwal seminar dan ujian teman, tenggat prodi) dengan pengingat di Google Calendar, plus alat bantu pribadi untuk checklist bab–subbab, tahapan ujian, bimbingan, revisi, dan file Drive."),
     h("p",{class:"muted small"},"Dikelola oleh "+(CONFIG.PENGELOLA||"pengelola angkatan")+". Agenda Angkatan terlihat oleh semua anggota. Checklist, revisi, catatan, dan file Anda tersimpan di Google Drive milik sendiri dan tidak bisa dilihat orang lain."),
     peringatan, msg?h("div",{class:"banner err"},msg):null, salahAlamat?h("a",{class:"btn",href:CONFIG.APP_URL,style:"font-size:16px;padding:12px 18px"},"Buka alamat resmi"):btn,
+    h("div",{"data-pasang-slot":"btn sec",style:"margin-top:10px"}),
     !demo?h("p",{class:"muted small",style:"margin-top:14px"},"Masuk dengan akun Gmail Anda sendiri. Jika Google menampilkan \"Google belum memverifikasi aplikasi ini\", klik Lanjutan lalu Buka Ruang Disertasi, kemudian centang semua izin. ",h("a",{href:"privasi.html",target:"_blank",rel:"noopener"},"Kebijakan privasi")):null));
+  tampilkanTombolPasang();
 }
+
 async function login(interactive){
   if(demo){ me={email:"Mode demo",name:"Demo"}; const s=lsGet("rd_demo_state"); state=migrate(s?JSON.parse(s):null); lsSet("rd_demo_on","1"); render(); return; }
   if(!tokenClient) await initGoogle();
