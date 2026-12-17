@@ -99,6 +99,11 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #
 .item.saya{background:#FFF3CF;border:2px solid #E0A526;border-radius:12px;margin:4px -6px 10px;padding:14px 12px;box-shadow:0 2px 10px rgba(224,165,38,.18)}
 .item.saya + .item{border-top:0}
 a.chip{text-decoration:none;color:var(--ink)}
+.dropzone{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:26px 16px;min-height:150px;border:2px dashed #C9BFAE;border-radius:14px;background:#FBF9F5;color:var(--ink);cursor:pointer;font:inherit}
+.dropzone:hover,.dropzone.over{border-color:var(--navy);background:#F1EDE5}
+.dropzone svg{color:var(--navy)}
+.upbar{height:6px;border-radius:99px;background:#ECE6DB;overflow:hidden}
+.upbar i{display:block;height:100%;background:var(--navy);transition:width .2s}
 a.chip:hover{filter:brightness(.96)}
 .chip.saya{background:#E0A526;color:#1B2340}
 .item.cipta{background:var(--cipta-bg);margin:0 -18px;padding:12px 18px}
@@ -399,6 +404,37 @@ const Drive={
     const r=await gfetch("https://www.googleapis.com/drive/v3/files?fields=id",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:FOLDER_NAME,mimeType:"application/vnd.google-apps.folder"})});
     state.folderId=r.id; queueSave(); return r.id;
   },
+  /** Subfolder per jenis di dalam folder utama, mis. "Draf", "Revisi". Dibuat sekali, lalu diingat. */
+  async subfolder(jenis){
+    const label=({draft:"Draf",revisi:"Revisi",final:"Final",ujian:"Berkas ujian",lainnya:"Lainnya"})[jenis]||"Lainnya";
+    const parent=await this.folder();
+    state.subFolders=state.subFolders||{};
+    const ada=state.subFolders[jenis];
+    if(ada){ try{ const f=await gfetch(`https://www.googleapis.com/drive/v3/files/${ada}?fields=id,trashed,parents`); if(!f.trashed && (f.parents||[]).includes(parent)) return ada; }catch(e){} }
+    const r=await gfetch("https://www.googleapis.com/drive/v3/files?fields=id",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:label,mimeType:"application/vnd.google-apps.folder",parents:[parent]})});
+    state.subFolders[jenis]=r.id; queueSave(); return r.id;
+  },
+  /** Unggah dengan progres (resumable upload: aman untuk file besar). onProgress(0..1). */
+  async uploadProgress(file, parentId, onProgress){
+    const tok=await getToken(false);
+    const init=await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,webViewLink,mimeType,size,iconLink",{method:"POST",
+      headers:{Authorization:"Bearer "+tok,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":file.type||"application/octet-stream","X-Upload-Content-Length":String(file.size)},
+      body:JSON.stringify({name:file.name,parents:[parentId]})});
+    if(!init.ok){ let m=init.status+""; try{ const j=await init.json(); m=(j.error&&j.error.message)||m; }catch(e){} throw new Error(m); }
+    const loc=init.headers.get("Location");
+    if(!loc){ // cadangan: unggah biasa tanpa progres
+      const m=multipart({name:file.name,parents:[parentId]},file);
+      const r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink,mimeType,size",{method:"POST",...m});
+      if(onProgress) onProgress(1); return r;
+    }
+    return new Promise((resolve,reject)=>{
+      const x=new XMLHttpRequest(); x.open("PUT",loc); x.setRequestHeader("Content-Type",file.type||"application/octet-stream");
+      x.upload.onprogress=e=>{ if(e.lengthComputable && onProgress) onProgress(e.loaded/e.total); };
+      x.onload=()=>{ if(x.status>=200&&x.status<300){ try{ resolve(JSON.parse(x.responseText)); }catch(e){ resolve({}); } } else reject(new Error("Unggah gagal (kode "+x.status+")")); };
+      x.onerror=()=>reject(new Error("Koneksi terputus saat mengunggah."));
+      x.send(file);
+    });
+  },
   async upload(file, name){
     const parent=await this.folder();
     const m=multipart({name, parents:[parent]}, file);
@@ -490,6 +526,7 @@ const IKON={
   sertifikat:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/>',
   angkatan:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.5c2.6.2 4.3 2 5 5"/>',
   profil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  unggah:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/>',
   panduan:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17h.01"/>',
 };
 function ikon(k){ const sp=document.createElementNS("http://www.w3.org/2000/svg","svg"); sp.setAttribute("viewBox","0 0 24 24"); sp.setAttribute("fill","none"); sp.setAttribute("stroke","currentColor"); sp.setAttribute("stroke-width","1.8"); sp.setAttribute("stroke-linecap","round"); sp.setAttribute("stroke-linejoin","round"); sp.setAttribute("aria-hidden","true"); sp.innerHTML=IKON[k]||""; return sp; }
@@ -1145,19 +1182,72 @@ function openRevisi(r){
 
 /* ---------- File ---------- */
 let fileFilter="semua";
+function ukuranFile(n){ n=Number(n)||0; if(!n) return ""; return n<1024*1024?Math.max(1,Math.round(n/1024))+" KB":(n/1048576).toFixed(n<10*1048576?1:0).replace(".",",")+" MB"; }
+const MAKS_UNGGAH=200*1048576;
+function zonaUnggah(){
+  const jenisOpsi=[["draft","Draf"],["revisi","Revisi"],["final","Final"],["ujian","Berkas ujian"],["lainnya","Lainnya"]];
+  const jenisSel=h("select",{"aria-label":"Jenis file"},jenisOpsi.map(([v,l])=>h("option",{value:v},l)));
+  const babIn=h("input",{type:"text",placeholder:"Bab / subbab (opsional), mis. BAB II","aria-label":"Bab atau subbab"});
+  const antrian=h("div",{class:"list",style:"margin-top:8px"});
+  const fileIn=h("input",{type:"file",multiple:true,hidden:true,onchange:(e)=>{ proses([...e.target.files]); e.target.value=""; }});
+  const zona=h("button",{type:"button",class:"dropzone",onclick:()=>fileIn.click()},
+    (()=>{ const sv=ikon("unggah"); sv.setAttribute("width","36"); sv.setAttribute("height","36"); return sv; })(),
+    h("b",null,"Seret file ke sini, atau ketuk untuk memilih"),
+    h("span",{class:"small muted"},"Word, PDF, gambar, video, atau file lain, hingga 200 MB per file. Bisa beberapa file sekaligus."));
+  ["dragenter","dragover"].forEach(ev=>zona.addEventListener(ev,e=>{ e.preventDefault(); zona.classList.add("over"); }));
+  ["dragleave","drop"].forEach(ev=>zona.addEventListener(ev,e=>{ e.preventDefault(); zona.classList.remove("over"); }));
+  zona.addEventListener("drop",e=>{ const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])]; if(fs.length) proses(fs); });
+  async function proses(files){
+    for(const file of files){
+      const bar=h("div",{class:"upbar",style:"margin-top:6px"},h("i",{style:"width:0%"}));
+      const ket=h("span",{class:"small muted"},"Menunggu…");
+      const baris=h("div",{class:"item"},h("div",{class:"body"},h("div",{class:"title",style:"word-break:break-word"},file.name),h("div",{class:"row small",style:"gap:8px"},h("span",{class:"muted"},ukuranFile(file.size)),ket),bar));
+      antrian.prepend(baris);
+      if(file.size>MAKS_UNGGAH){ ket.textContent="Terlalu besar (maks. 200 MB). Unggah langsung di Google Drive, lalu tempel tautannya lewat “+ Tambah tautan”."; ket.style.color="#A3261E"; continue; }
+      const jenis=jenisSel.value, bab=babIn.value.trim();
+      const rec={id:uid(),nama:file.name.replace(/\.[^.]+$/,""),url:"",driveId:"",jenis,bab,subId:"",versi:"",tanggal:todayISO(),catatan:"",ukuran:file.size,mime:file.type||""};
+      try{
+        if(demo){ bar.firstChild.style.width="100%"; ket.textContent="Mode demo: tercatat tanpa diunggah."; }
+        else{
+          ket.textContent="Menyiapkan folder…";
+          const parent=await Drive.subfolder(jenis);
+          ket.textContent="Mengunggah… 0%";
+          const r=await Drive.uploadProgress(file,parent,p=>{ bar.firstChild.style.width=Math.round(p*100)+"%"; ket.textContent="Mengunggah… "+Math.round(p*100)+"%"; });
+          rec.driveId=r.id||""; rec.url=r.webViewLink||(r.id?`https://drive.google.com/file/d/${r.id}/view`:""); rec.mime=r.mimeType||rec.mime;
+          bar.firstChild.style.width="100%"; ket.textContent="Tersimpan di Drive Anda ✓"; ket.style.color="var(--ok)";
+        }
+        state.file.push(rec); queueSave();
+        const daftar=document.getElementById("daftar-file"); if(daftar) daftar.replaceChildren(...daftarFileIsi());
+      }catch(err){ ket.textContent="Gagal: "+err.message; ket.style.color="#A3261E"; }
+    }
+  }
+  return h("div",{class:"card"},
+    h("div",{class:"row"},h("h2",{style:"margin:0;flex:1"},"Unggah ke Drive saya"),
+      !demo&&state.folderId?h("a",{class:"btn sm sec",href:"https://drive.google.com/drive/folders/"+encodeURIComponent(state.folderId),target:"_blank",rel:"noopener"},"Buka folder di Drive"):null),
+    h("p",{class:"small muted",style:"margin:6px 0 10px"},demo?"Mode demo: file hanya dicatat, tidak diunggah.":`File disimpan di Google Drive Anda sendiri, di folder “${FOLDER_NAME}”, dipisah per jenis (Draf, Revisi, Final, dst.). Hanya Anda yang bisa membukanya, kecuali Anda membagikannya sendiri dari Drive.`),
+    h("div",{class:"fgrid",style:"margin-bottom:10px"},h("label",{class:"f"},"Simpan sebagai",jenisSel),h("label",{class:"f"},"Bab / subbab",babIn)),
+    zona,fileIn,antrian);
+}
+function daftarFileIsi(){
+  const list=state.file.filter(f=>fileFilter==="semua"||f.jenis===fileFilter).sort((a,b)=>(b.tanggal||"").localeCompare(a.tanggal||"")||0);
+  if(!list.length) return [h("div",{class:"empty"},"Belum ada file.")];
+  return [h("div",{class:"list"},list.map(f=>h("div",{class:"item"},
+      h("div",{class:"body"},safeUrl(f.url)?h("a",{class:"title",href:safeUrl(f.url),target:"_blank",rel:"noopener"},f.nama):h("div",{class:"title"},f.nama),
+        h("div",{class:"row small",style:"gap:6px;margin-top:4px"},h("span",{class:"chip "+(f.jenis==="revisi"?"warn":f.jenis==="final"?"ok":"info")},({draft:"Draf",revisi:"Revisi",final:"Final",ujian:"Berkas ujian",lainnya:"Lainnya"})[f.jenis]||f.jenis),
+          f.versi?h("span",{class:"chip"},"v"+f.versi):null,f.bab?h("span",{class:"muted"},f.bab):null,h("span",{class:"muted"},fmtDate(f.tanggal)),f.ukuran?h("span",{class:"muted"},ukuranFile(f.ukuran)):null,f.driveId?h("span",{class:"chip ok"},"Di Drive"):null),
+        f.catatan?h("div",{class:"small muted",style:"margin-top:4px"},f.catatan):null),
+      h("div",{style:"display:flex;flex-direction:column;gap:6px"},
+        safeUrl(f.url)?h("a",{class:"btn sm sec",href:safeUrl(f.url),target:"_blank",rel:"noopener"},"Buka"):null,
+        h("button",{class:"btn sm sec",type:"button",onclick:()=>openFile(f)},"Ubah")))))];
+}
 function vFile(){
   const jenis=[["semua","Semua"],["draft","Draf"],["revisi","Revisi"],["final","Final"],["ujian","Berkas ujian"],["lainnya","Lainnya"]];
   const list=state.file.filter(f=>fileFilter==="semua"||f.jenis===fileFilter).sort((a,b)=>(b.tanggal||"").localeCompare(a.tanggal||""));
   return h("div",{class:"grid"},
-    h("div",{class:"row"},h("h1",{style:"font-size:26px"},"File Drive"),h("span",{class:"spacer"}),h("button",{class:"btn",type:"button",onclick:()=>openFile()},"+ Tambah file")),
-    h("p",{class:"muted small",style:"margin:0"},demo?"Mode demo: simpan tautan file saja.":`Unggah file baru ke folder "${FOLDER_NAME}" di Drive Anda, pilih file yang sudah ada, atau tempel tautannya. File tetap milik Anda dan hanya Anda yang melihat daftar ini.`),
+    h("div",{class:"row"},h("h1",{style:"font-size:26px"},"File Drive"),h("span",{class:"spacer"}),h("button",{class:"btn sec",type:"button",onclick:()=>openFile()},"+ Tambah tautan")),
+    zonaUnggah(),
     h("div",{class:"seg",role:"group","aria-label":"Saring jenis"},jenis.map(([k,l])=>h("button",{type:"button","aria-pressed":fileFilter===k?"true":"false",onclick:()=>{fileFilter=k;render();}},l))),
-    h("div",{class:"card"},list.length?h("div",{class:"list"},list.map(f=>h("div",{class:"item"},
-      h("div",{class:"body"},safeUrl(f.url)?h("a",{class:"title",href:safeUrl(f.url),target:"_blank",rel:"noopener"},f.nama):h("div",{class:"title"},f.nama),
-        h("div",{class:"row small",style:"gap:6px;margin-top:4px"},h("span",{class:"chip "+(f.jenis==="revisi"?"warn":f.jenis==="final"?"ok":"info")},({draft:"Draf",revisi:"Revisi",final:"Final",ujian:"Berkas ujian",lainnya:"Lainnya"})[f.jenis]||f.jenis),
-          f.versi?h("span",{class:"chip"},"v"+f.versi):null,f.bab?h("span",{class:"muted"},f.bab):null,h("span",{class:"muted"},fmtDate(f.tanggal))),
-        f.catatan?h("div",{class:"small muted",style:"margin-top:4px"},f.catatan):null),
-      h("button",{class:"btn sm sec",type:"button",onclick:()=>openFile(f)},"Ubah")))):h("div",{class:"empty"},"Belum ada file.")));
+    h("div",{class:"card",id:"daftar-file"},...daftarFileIsi()));
 }
 function openFile(f){
   const isNew=!f||!f.id; const pre=f&&!f.id?f:{}; f=isNew?{id:uid(),nama:"",url:"",driveId:"",jenis:"draft",bab:pre.bab||"",subId:pre.subId||"",versi:"",tanggal:todayISO(),catatan:""}:{...f};
